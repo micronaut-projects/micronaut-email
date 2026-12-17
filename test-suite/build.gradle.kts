@@ -17,6 +17,7 @@ dependencies {
     testImplementation(projects.micronautEmail)
     testImplementation(projects.micronautEmailMailpitHttpClient)
     testImplementation(projects.micronautEmailTemplate)
+    testImplementation(projects.micronautEmailSendgrid)
     testImplementation(mn.micronaut.http.client)
     testAnnotationProcessor(mnSerde.micronaut.serde.processor)
     testImplementation(mnSerde.micronaut.serde.jackson)
