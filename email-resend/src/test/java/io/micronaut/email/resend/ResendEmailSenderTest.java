@@ -29,6 +29,7 @@ import org.junit.jupiter.api.TestInstance;
 import reactor.core.publisher.Mono;
 
 import java.io.IOException;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
@@ -94,7 +95,7 @@ class ResendEmailSenderTest implements TestPropertyProvider {
 
     @Test
     void consumerCustomizesTheRequest(NewsletterService newsletterService) throws IOException {
-        assertEquals(EMAIL_ID, newsletterService.sendNewsletter("receiver@example.com", "42"));
+        assertEquals(EMAIL_ID, newsletterService.sendNewsletter("receiver@example.com", "42", Instant.parse("2026-10-01T10:00:00Z")));
 
         ResendMock mock = mock();
         assertEquals("newsletter-42-receiver@example.com", mock.idempotencyKey);
@@ -102,7 +103,7 @@ class ResendEmailSenderTest implements TestPropertyProvider {
         assertEquals("Newsletter 42", json.get("subject"));
         assertEquals(List.of(Map.of("name", "category", "value", "newsletter")), json.get("tags"));
         assertEquals(Map.of("List-Unsubscribe", "<mailto:unsubscribe@example.com>"), json.get("headers"));
-        assertNotNull(json.get("scheduled_at"));
+        assertEquals("2026-10-01T10:00:00Z", json.get("scheduled_at"));
         assertEquals("<strong>Hello</strong> dear Micronaut user.", json.get("html"));
         assertEquals("Hello dear Micronaut user.", json.get("text"));
     }

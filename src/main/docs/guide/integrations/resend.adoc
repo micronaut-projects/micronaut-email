@@ -19,6 +19,9 @@ api:io.micronaut.email.Email[] covers the sender, recipients, subject, body and 
 include::email-resend/src/test/java/io/micronaut/email/resend/docs/NewsletterService.java[indent=0,tag=clazz]
 ----
 
+<1> Resend sends the email at that time.
+<2> If you retry a request, for example after a timeout, Resend sends the email only once. A retry must send the same request: Resend rejects a request that reuses an idempotency key with a different payload, so derive every field, including the schedule, from the method arguments rather than from the current time.
+
 NOTE: A Resend template cannot be combined with an HTML or text body. If you set a template, clear the body with `request.html(null).text(null)`.
 
 == Blocking and non-blocking

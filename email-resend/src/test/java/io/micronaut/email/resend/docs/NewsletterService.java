@@ -7,7 +7,6 @@ import io.micronaut.email.resend.model.ResendEmailResponse;
 import jakarta.inject.Singleton;
 
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 
 //tag::clazz[]
 @Singleton
@@ -19,7 +18,7 @@ public class NewsletterService {
         this.emailSender = emailSender;
     }
 
-    public String sendNewsletter(String recipient, String issue) {
+    public String sendNewsletter(String recipient, String issue, Instant publishedAt) {
         Email.Builder email = Email.builder()
             .from("newsletter@example.com")
             .to(recipient)
@@ -29,8 +28,8 @@ public class NewsletterService {
         ResendEmailResponse response = emailSender.send(email, request -> request
             .tag("category", "newsletter")
             .header("List-Unsubscribe", "<mailto:unsubscribe@example.com>")
-            .scheduledAt(Instant.now().plus(1, ChronoUnit.HOURS))
-            .idempotencyKey("newsletter-" + issue + "-" + recipient));
+            .scheduledAt(publishedAt) // <1>
+            .idempotencyKey("newsletter-" + issue + "-" + recipient)); // <2>
         return response.id();
     }
 }
