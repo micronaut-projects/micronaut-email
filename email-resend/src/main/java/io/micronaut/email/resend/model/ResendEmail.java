@@ -18,6 +18,8 @@ package io.micronaut.email.resend.model;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.micronaut.serde.annotation.Serdeable;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -46,7 +48,7 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ResendEmail(
     @JsonProperty("object") @Nullable String object,
-    @JsonProperty("id") String id,
+    @JsonProperty("id") @NotBlank String id,
     @JsonProperty("to") @Nullable List<@Nullable String> to,
     @JsonProperty("from") @Nullable String from,
     @JsonProperty("created_at") @Nullable String createdAt,
@@ -58,6 +60,6 @@ public record ResendEmail(
     @JsonProperty("reply_to") @Nullable List<@Nullable String> replyTo,
     @JsonProperty("last_event") @Nullable String lastEvent,
     @JsonProperty("scheduled_at") @Nullable String scheduledAt,
-    @JsonProperty("tags") @Nullable List<ResendTag> tags
+    @JsonProperty("tags") @Nullable List<@Valid ResendTag> tags
 ) {
 }
