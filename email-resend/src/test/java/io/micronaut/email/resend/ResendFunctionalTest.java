@@ -39,6 +39,7 @@ import java.util.function.Supplier;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
@@ -51,7 +52,8 @@ import static org.junit.jupiter.api.Assertions.fail;
  *     <li>{@code RESEND_FROM} (required): sender address of a domain verified in Resend.</li>
  *     <li>{@code RESEND_TO} (optional): recipient. Defaults to the Resend test address {@code delivered@resend.dev}.</li>
  *     <li>{@code MAILPIT_URL} (optional): URL of a Mailpit instance, reachable from the internet, which receives the emails of
- *     {@code RESEND_TO}. If set, the test also verifies the email arrives at Mailpit.
+ *     {@code RESEND_TO}. If set, the tests also verify the content of the email received by Mailpit. If not set, the tests
+ *     check delivery and are then reported as skipped, because they could not check the content.
  *     Use {@code https://user:password@mailpit.example.com} if Mailpit uses basic authentication.</li>
  * </ul>
  */
@@ -102,8 +104,8 @@ class ResendFunctionalTest implements TestPropertyProvider {
             request -> request.tag("category", "functional-test"));
 
         assertDelivered(response, subject);
-        assertReceivedByMailpit(subject).ifPresent(message ->
-            assertTrue(message.text() != null && message.text().contains("Hello world"), message.text()));
+        MailpitMessage message = assertReceivedByMailpit(subject);
+        assertTrue(message.text() != null && message.text().contains("Hello world"), message.text());
     }
 
     @Test
@@ -117,10 +119,9 @@ class ResendFunctionalTest implements TestPropertyProvider {
             .body("<strong>Hello</strong> from Micronaut Email.", "Hello from Micronaut Email."));
 
         assertDelivered(response, subject);
-        assertReceivedByMailpit(subject).ifPresent(message -> {
-            assertTrue(message.html() != null && message.html().contains("<strong>Hello</strong>"), message.html());
-            assertTrue(message.text() != null && message.text().contains("Hello from Micronaut Email."), message.text());
-        });
+        MailpitMessage message = assertReceivedByMailpit(subject);
+        assertTrue(message.html() != null && message.html().contains("<strong>Hello</strong>"), message.html());
+        assertTrue(message.text() != null && message.text().contains("Hello from Micronaut Email."), message.text());
     }
 
     @Test
@@ -139,12 +140,10 @@ class ResendFunctionalTest implements TestPropertyProvider {
                 .build()));
 
         assertDelivered(response, subject);
-        assertReceivedByMailpit(subject).ifPresent(message -> {
-            List<MailpitAttachment> attachments = message.attachments();
-            assertNotNull(attachments);
-            assertEquals(1, attachments.size());
-            assertEquals("monthlyreports.xlsx", attachments.get(0).fileName());
-        });
+        List<MailpitAttachment> attachments = assertReceivedByMailpit(subject).attachments();
+        assertNotNull(attachments);
+        assertEquals(1, attachments.size());
+        assertEquals("monthlyreports.xlsx", attachments.get(0).fileName());
     }
 
     @Test
@@ -201,10 +200,12 @@ class ResendFunctionalTest implements TestPropertyProvider {
         return lastEvent != null && DELIVERED_EVENTS.contains(lastEvent) ? email : null;
     }
 
-    private Optional<MailpitMessage> assertReceivedByMailpit(String subject) {
-        if (MAILPIT_URL == null) {
-            return Optional.empty();
-        }
+    /**
+     * Without {@code MAILPIT_URL}, it aborts the test, which JUnit reports as skipped, so that a run without Mailpit does
+     * not look as if it had checked the content of the email.
+     */
+    private MailpitMessage assertReceivedByMailpit(String subject) {
+        assumeTrue(MAILPIT_URL != null, "Set MAILPIT_URL to check the content of the email received by Mailpit");
         String query = "subject:\"" + subject + "\"";
         MailpitMessageSummary summary = eventually("Mailpit to receive the email " + subject, () -> {
             List<MailpitMessageSummary> messages = mailpitClient.search(query, null, null, null).messages();
@@ -213,7 +214,7 @@ class ResendFunctionalTest implements TestPropertyProvider {
         MailpitMessage message = mailpitClient.getMessage(summary.id());
         assertEquals(subject, message.subject());
         mailpitClient.deleteSearch(query, null);
-        return Optional.of(message);
+        return message;
     }
 
     private static <T> T eventually(String description, Supplier<T> supplier) {
