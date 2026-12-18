@@ -38,6 +38,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import reactor.core.publisher.Mono;
 
+import java.util.Collection;
 import java.util.function.Consumer;
 
 /**
@@ -125,9 +126,17 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
 
     private ResendEmailRequest.Builder compose(Email email, Consumer<ResendEmailRequest.Builder> emailRequest) {
         if (LOG.isTraceEnabled()) {
-            LOG.trace("Sending email to {}", email.getTo());
+            LOG.trace("Sending an email to {} recipients", recipients(email));
         }
         return composer.compose(email, emailRequest);
+    }
+
+    private static int recipients(Email email) {
+        return size(email.getTo()) + size(email.getCc()) + size(email.getBcc());
+    }
+
+    private static int size(@Nullable Collection<?> collection) {
+        return collection == null ? 0 : collection.size();
     }
 
     private String authorization() {
