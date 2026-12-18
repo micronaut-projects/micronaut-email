@@ -286,7 +286,10 @@ public record ResendEmailRequest(
 
         /**
          *
-         * @param scheduledAt When to send the email. Either natural language, such as {@code in 1 min}, or an ISO 8601 date.
+         * To clear a schedule, pass a typed {@code null}, such as {@code scheduledAt((String) null)}: a bare {@code null}
+         * matches both {@code scheduledAt} methods.
+         *
+         * @param scheduledAt When to send the email. Either natural language, such as {@code in 1 min}, or an ISO 8601 date. {@code null} sends it immediately.
          * @return The builder
          */
         public Builder scheduledAt(@Nullable String scheduledAt) {
@@ -296,11 +299,11 @@ public record ResendEmailRequest(
 
         /**
          *
-         * @param scheduledAt When to send the email.
+         * @param scheduledAt When to send the email. {@code null} sends it immediately.
          * @return The builder
          */
-        public Builder scheduledAt(Instant scheduledAt) {
-            this.scheduledAt = scheduledAt.toString();
+        public Builder scheduledAt(@Nullable Instant scheduledAt) {
+            this.scheduledAt = scheduledAt == null ? null : scheduledAt.toString();
             return this;
         }
 

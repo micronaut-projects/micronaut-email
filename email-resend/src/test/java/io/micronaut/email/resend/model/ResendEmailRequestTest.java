@@ -144,6 +144,15 @@ class ResendEmailRequestTest {
     }
 
     @Test
+    void nullScheduleClearsThePreviousOne() {
+        Instant noon = Instant.parse("2026-10-01T12:00:00Z");
+
+        assertEquals("2026-10-01T12:00:00Z", ResendEmailRequest.builder().scheduledAt(noon).build().scheduledAt());
+        assertNull(ResendEmailRequest.builder().scheduledAt(noon).scheduledAt((Instant) null).build().scheduledAt());
+        assertNull(ResendEmailRequest.builder().scheduledAt("in 1 min").scheduledAt((String) null).build().scheduledAt());
+    }
+
+    @Test
     void validRequest(Validator validator) {
         ResendEmailRequest request = ResendEmailRequest.builder()
             .from("sender@example.com")
