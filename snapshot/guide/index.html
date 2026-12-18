@@ -125,15 +125,17 @@
         
         <div class="toc-item" style="margin-left:10px" id="toc-item-mailtrap"><a href="#mailtrap"><strong>9.5</strong><span>Mailtrap</span></a></div>
         
-        <div class="toc-item" style="margin-left:10px" id="toc-item-javamail"><a href="#javamail"><strong>9.6</strong><span>Jakarta Mail</span></a></div>
+        <div class="toc-item" style="margin-left:10px" id="toc-item-resend"><a href="#resend"><strong>9.6</strong><span>Resend</span></a></div>
         
-        <div class="toc-item" style="margin-left:10px" id="toc-item-mailpit"><a href="#mailpit"><strong>9.7</strong><span>Mailpit</span></a></div>
+        <div class="toc-item" style="margin-left:10px" id="toc-item-javamail"><a href="#javamail"><strong>9.7</strong><span>Jakarta Mail</span></a></div>
         
-        <div class="toc-item" style="margin-left:20px" id="toc-item-mailpitDev"><a href="#mailpitDev"><strong>9.7.1</strong><span>Mailpit for Development</span></a></div>
+        <div class="toc-item" style="margin-left:10px" id="toc-item-mailpit"><a href="#mailpit"><strong>9.8</strong><span>Mailpit</span></a></div>
         
-        <div class="toc-item" style="margin-left:20px" id="toc-item-mailpitHttpClient"><a href="#mailpitHttpClient"><strong>9.7.2</strong><span>Mailpit HTTP Client</span></a></div>
+        <div class="toc-item" style="margin-left:20px" id="toc-item-mailpitDev"><a href="#mailpitDev"><strong>9.8.1</strong><span>Mailpit for Development</span></a></div>
         
-        <div class="toc-item" style="margin-left:20px" id="toc-item-mailpitTest"><a href="#mailpitTest"><strong>9.7.3</strong><span>Mailpit for Testing</span></a></div>
+        <div class="toc-item" style="margin-left:20px" id="toc-item-mailpitHttpClient"><a href="#mailpitHttpClient"><strong>9.8.2</strong><span>Mailpit HTTP Client</span></a></div>
+        
+        <div class="toc-item" style="margin-left:20px" id="toc-item-mailpitTest"><a href="#mailpitTest"><strong>9.8.3</strong><span>Mailpit for Testing</span></a></div>
         
         <div class="toc-item" style="margin-left:0px" id="toc-item-emailGuides"><a href="#emailGuides"><strong>10</strong><span>Guides</span></a></div>
         
@@ -160,7 +162,7 @@
 
 
 <div class="paragraph">
-<p>The Micronaut Email module provides integration with Transactional email providers such as <a href="https://aws.amazon.com/ses/">Amazon Simple Email Service</a>, <a href="https://postmarkapp.com">Postmark</a>, <a href="https://www.mailjet.com">Mailjet</a> or <a href="https://sendgrid.com">SendGrid</a>.</p>
+<p>The Micronaut Email module provides integration with Transactional email providers such as <a href="https://aws.amazon.com/ses/">Amazon Simple Email Service</a>, <a href="https://postmarkapp.com">Postmark</a>, <a href="https://www.mailjet.com">Mailjet</a>, <a href="https://sendgrid.com">SendGrid</a> or <a href="https://resend.com">Resend</a>.</p>
 </div>
 
 <h1 id="breaks"><a class="anchor" href="#breaks"></a>2 Breaking Changes</h1>
@@ -1499,7 +1501,449 @@ runtime = [
 </tbody>
 </table>
 
-<h2 id="javamail"><a class="anchor" href="#javamail"></a>9.6 Jakarta Mail</h2>
+<h2 id="resend"><a class="anchor" href="#resend"></a>9.6 Resend</h2>
+
+<div class='contribute-btn'>
+    <button type='button' class='btn btn-default' onclick='window.location.href="https://github.com/micronaut-projects/micronaut-email/edit/3.3.x/src/main/docs/guide/integrations/resend.adoc"'>
+        <i class='fa fa-pencil-square-o'></i> Improve this doc
+    </button>
+</div>
+
+
+<div class="paragraph">
+<p>To integrate with <a href="https://resend.com">Resend</a>, add the following dependency to your application.</p>
+</div>
+<div class="paragraph">
+<p>        <div class="listingblock multi-language-sample">
+<div class="title"></div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-kotlin hljs" data-lang="gradle">implementation(<span class="hljs-string">"io.micronaut.email:micronaut-email-resend")</span></code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="maven">&lt;dependency&gt;
+    &lt;groupId&gt;io.micronaut.email&lt;/groupId&gt;
+    &lt;artifactId&gt;micronaut-email-resend&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="title"></div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-toml hljs" data-lang="pyronaut">[tool.pyronaut.dependencies]
+runtime = [
+    <span class="hljs-string">"io.micronaut.email:micronaut-email-resend"</span>,
+]</code></pre>
+</div>
+</div>
+</p>
+</div>
+<div class="paragraph">
+<p>The integration calls the <a href="https://resend.com/docs/api-reference/emails/send-email">Resend API</a> with the Micronaut HTTP Client. You also need a Micronaut HTTP Client implementation dependency on your classpath (either the <a href="https://docs.micronaut.io/latest/guide/#nettyHttpClient">Micronaut HTTP Client based on Netty</a> or the <a href="https://docs.micronaut.io/latest/guide/#jdkHttpClient">Micronaut HTTP Client based on the built-in JDK HTTP Client</a>) and a JSON serialization implementation such as <a href="https://micronaut-projects.github.io/micronaut-serialization/latest/guide/">Micronaut Serialization</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Resend offers an official <a href="https://github.com/resend/resend-java">Resend Java SDK</a>. This module does not use it because the SDK brings its own HTTP client, <a href="https://square.github.io/okhttp/">OkHttp</a>, and JSON library, <a href="https://github.com/FasterXML/jackson">Jackson</a>. Instead, the Micronaut Resend integration calls the Resend API with the Micronaut HTTP Client and the Micronaut JSON infrastructure. Thus, you can use either the Netty-based or the JDK-based Micronaut HTTP Client, and your application does not depend on additional HTTP or JSON libraries. The integration is tested with <a href="https://micronaut-projects.github.io/micronaut-serialization/latest/guide/">Micronaut Serialization</a>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>You need to supply your Resend <em>API key</em> via configuration:</p>
+</div>
+<a id="io.micronaut.email.resend.ResendConfigurationProperties" href="#io.micronaut.email.resend.ResendConfigurationProperties">&#128279;</a>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Configuration Properties for <a href="../api/io/micronaut/email/resend/ResendConfigurationProperties.html">ResendConfigurationProperties</a></caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>resend.api-key</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">java.lang.String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Resend API key.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>resend.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If Resend integration is enabled. Default value: <code>true</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Resend&#8217;s own examples read the API key from the <code>RESEND_API_KEY</code> environment variable. Micronaut maps that environment variable to <code>resend.api-key</code>, so setting it is enough.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect1">
+<h2 id="_customizing_the_request">Customizing the request</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="../api/io/micronaut/email/Email.html">Email</a> covers the sender, recipients, subject, body and attachments. To use other Resend features, such as tags, custom headers, scheduled emails, topics, Resend (hosted) templates or <a href="https://resend.com/docs/dashboard/emails/idempotency-keys">idempotency keys</a>, use the <code>Consumer</code> variant of <a href="../api/io/micronaut/email/EmailSender.html">EmailSender</a> to customize the <code>ResendEmailRequest.Builder</code>, which builds the <a href="../api/io/micronaut/email/resend/model/ResendEmailRequest.html">ResendEmailRequest</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">@Singleton
+public class NewsletterService {
+
+    private final EmailSender&lt;ResendEmailRequest.Builder, ResendEmailResponse&gt; emailSender;
+
+    public NewsletterService(EmailSender&lt;ResendEmailRequest.Builder, ResendEmailResponse&gt; emailSender) {
+        this.emailSender = emailSender;
+    }
+
+    public String sendNewsletter(long subscriberId, String recipient, String issue, Instant publishedAt) {
+        Email.Builder email = Email.builder()
+            .from("newsletter@example.com")
+            .to(recipient)
+            .subject("Newsletter " + issue)
+            .body("&lt;strong&gt;Hello&lt;/strong&gt; dear Micronaut user.", "Hello dear Micronaut user.");
+
+        ResendEmailResponse response = emailSender.send(email, request -&gt; request
+            .tag("category", "newsletter")
+            .header("List-Unsubscribe", "&lt;mailto:unsubscribe@example.com&gt;")
+            .scheduledAt(publishedAt) <i class="conum" data-value="1"></i><b>(1)</b>
+            .idempotencyKey("newsletter-" + issue + "/" + subscriberId)); <i class="conum" data-value="2"></i><b>(2)</b>
+        return response.id();
+    }
+}</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Resend sends the email at that time.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>If you retry a request within 24 hours, for example after a timeout, Resend sends the email only once. Resend keeps an idempotency key for 24 hours, so a retry after that window sends the email again. A retry must send the same request: Resend rejects a request that reuses an idempotency key with a different payload, so derive every field, including the schedule, from the method arguments rather than from the current time. The key travels as an HTTP header: it must have 1 to 256 printable ASCII characters, without spaces. Build it from identifiers rather than from personal data such as the email address.</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The sample blocks while it sends the email. See <a href="#resend-blocking">Blocking and non-blocking</a> before you call it from a controller.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_resend_templates">Resend templates</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A <a href="https://resend.com/docs/dashboard/templates/introduction">Resend template</a> is stored and rendered by Resend. It is not related to the <a href="#template">Templates</a> integration, which renders the body in your application, for example with Micronaut Views.</p>
+</div>
+<div class="paragraph">
+<p>Resend rejects a request that combines a template with an HTML or text body. However, <a href="../api/io/micronaut/email/Email.html">Email</a> requires a body and, with Micronaut Validation on the classpath, a subject. To send a Resend template with <a href="../api/io/micronaut/email/EmailSender.html">EmailSender</a>, give the <code>Email</code> a placeholder body and clear it in the consumer:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">@Singleton
+public class WelcomeService {
+
+    private final EmailSender&lt;ResendEmailRequest.Builder, ResendEmailResponse&gt; emailSender;
+
+    public WelcomeService(EmailSender&lt;ResendEmailRequest.Builder, ResendEmailResponse&gt; emailSender) {
+        this.emailSender = emailSender;
+    }
+
+    public String sendWelcome(String recipient, String name) {
+        Email.Builder email = Email.builder()
+            .from("welcome@example.com")
+            .to(recipient)
+            .subject("Welcome, " + name) <i class="conum" data-value="1"></i><b>(1)</b>
+            .body("Placeholder"); <i class="conum" data-value="2"></i><b>(2)</b>
+
+        ResendEmailResponse response = emailSender.send(email, request -&gt; request
+            .template(new ResendTemplate("welcome", Map.of("name", name)))
+            .html(null) <i class="conum" data-value="3"></i><b>(3)</b>
+            .text(null));
+        return response.id();
+    }
+}</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>The subject, sender and reply-to addresses of the request take precedence over the template&#8217;s defaults.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td><code>Email</code> requires a body.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>Clear the body, so that Resend uses the template.</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="resend-blocking">Blocking and non-blocking</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="../api/io/micronaut/email/EmailSender.html">EmailSender</a> blocks until Resend responds. Don&#8217;t use it in a Netty event loop thread. Either offload the execution to a different thread, for example with <code>@ExecuteOn(TaskExecutors.BLOCKING)</code>, or use <a href="../api/io/micronaut/email/AsyncEmailSender.html">AsyncEmailSender</a>, which does not block.</p>
+</div>
+<div class="paragraph">
+<p><a href="../api/io/micronaut/email/AsyncEmailSender.html">AsyncEmailSender</a> encodes the attachments and serializes the request in the thread that subscribes to the publisher. If you send large attachments from a reactive controller, subscribe on another scheduler, for example with Reactor&#8217;s <code>subscribeOn(Schedulers.boundedElastic())</code>, so that the encoding does not hold up the event loop.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_attachments">Attachments</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Resend expects attachments as Base64 text, so the integration keeps the encoded content in memory, as a <code>String</code>, while it builds and sends the request. A send needs several times the attachment size in heap: the attachment bytes, the Base64 text, which is a third larger, and the serialized request body. Take it into account if you send large attachments, especially concurrently.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_errors">Errors</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If Resend responds with an <a href="https://resend.com/docs/api-reference/errors">error</a>, the sender throws a <a href="../api/io/micronaut/email/resend/ResendEmailException.html">ResendEmailException</a>. It exposes the HTTP status code and the error name and message returned by Resend. Its cause is the <code>HttpClientResponseException</code>, whose response carries the HTTP headers, for example the rate limit headers Resend sends with an HTTP 429 response.</p>
+</div>
+<div class="paragraph">
+<p>If the request fails before Resend responds, for example on a connection error or a read timeout, the sender throws an <a href="../api/io/micronaut/email/EmailException.html">EmailException</a>, whose cause is the HTTP client exception. Resend may have sent the email anyway, so retry with the same idempotency key, within the 24 hours Resend keeps it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_sending_many_emails">Sending many emails</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each send is a request to the Resend API, and Resend limits how many requests a team can make per second. If you exceed the <a href="https://resend.com/docs/api-reference/rate-limit">rate limit</a>, Resend responds with HTTP status 429, which the sender throws as a <code>ResendEmailException</code>. To send many emails:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Limit the number of concurrent sends, for example with Reactor&#8217;s <code>flatMap(&#8230;&#8203;, concurrency)</code> over <code>sendAsync</code>, rather than subscribing to all the sends at once.</p>
+</li>
+<li>
+<p>Limit the connections of the <code>resend</code> HTTP Client, so that a burst of sends does not open a connection per request. See the configuration below.</p>
+</li>
+<li>
+<p>Retry on HTTP status 429 after a delay. The cause of the <code>ResendEmailException</code> is the <code>HttpClientResponseException</code>, whose response carries the <code>retry-after</code> header, with the seconds to wait. Use an idempotency key, so that a retry within 24 hours never sends an email twice.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_resend_http_clients">Resend HTTP Clients</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The module provides two public declarative HTTP clients, which you can inject in your application:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../api/io/micronaut/email/resend/ResendClient.html">ResendClient</a>, which blocks.</p>
+</li>
+<li>
+<p><a href="../api/io/micronaut/email/resend/ReactiveResendClient.html">ReactiveResendClient</a>, which returns a <code>Publisher</code> and does not block.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To send emails, prefer <a href="../api/io/micronaut/email/EmailSender.html">EmailSender</a> or <a href="../api/io/micronaut/email/AsyncEmailSender.html">AsyncEmailSender</a>. Use the clients to retrieve a sent email, for example, to check its last event (<code>sent</code>, <code>delivered</code>, <code>bounced</code>&#8230;&#8203;). Retrieving emails requires a Resend API key with full access. Use an API key restricted to sending if your application does not retrieve emails.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+An email ID is not an authorization token. With a full access API key, the clients retrieve any email of your Resend team, including its recipients and content. Before you return anything that the clients retrieve to a user, check that the email belongs to that user, for example by storing the ID that the sender returns with the user&#8217;s record.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The <code>authorization</code> parameter expects the value <code>Bearer &lt;API key&gt;</code>. To use the configured API key, inject <a href="../api/io/micronaut/email/resend/ResendConfiguration.html">ResendConfiguration</a>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">@Singleton
+public class EmailStatusService {
+
+    private final ResendClient resendClient;
+    private final ResendConfiguration resendConfiguration;
+
+    public EmailStatusService(ResendClient resendClient, ResendConfiguration resendConfiguration) {
+        this.resendClient = resendClient;
+        this.resendConfiguration = resendConfiguration;
+    }
+
+    public @Nullable String lastEvent(String emailId) {
+        String authorization = HttpHeaderValues.AUTHORIZATION_PREFIX_BEARER + " " + resendConfiguration.getApiKey();
+        ResendEmail email = resendClient.retrieve(authorization, emailId);
+        return email == null ? null : email.lastEvent(); <i class="conum" data-value="1"></i><b>(1)</b>
+    }
+}</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>If Resend does not find the email, <code>ResendClient</code> returns <code>null</code>, while the <code>ReactiveResendClient</code> publisher signals an <code>HttpClientResponseException</code> with HTTP status 404.</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The clients do not throw a <code>ResendEmailException</code>. If Resend responds with an error, they throw an <code>HttpClientResponseException</code>. Call <code>e.getResponse().getBody(ResendError.class)</code> to read the <a href="../api/io/micronaut/email/resend/model/ResendError.html">ResendError</a> that Resend returned.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_http_client_configuration">HTTP Client configuration</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The integration uses an HTTP Client with the service ID <code>resend</code>, which targets <code><a href="https://api.resend.com" class="bare">https://api.resend.com</a></code>. You can configure it, for example to change the read timeout or to limit the connections, via <a href="https://docs.micronaut.io/latest/guide/#serviceDiscoveryManual">HTTP service configuration</a>:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">micronaut.http.services.resend.read-timeout=5s
+micronaut.http.services.resend.pool.max-concurrent-http1-connections=10
+micronaut.http.services.resend.max-content-length=20971520</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">micronaut:
+  http:
+    services:
+      resend:
+        read-timeout: 5s
+        pool:
+          max-concurrent-http1-connections: 10
+        max-content-length: 20971520</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-toml hljs" data-lang="toml">[micronaut.http.services.resend]
+read-timeout = "5s"
+max-content-length = 20971520
+
+[micronaut.http.services.resend.pool]
+max-concurrent-http1-connections = 10</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy-config hljs" data-lang="groovy-config">micronaut {
+  http {
+    services {
+      resend {
+        readTimeout = "5s"
+        pool {
+          maxConcurrentHttp1Connections = 10
+        }
+        maxContentLength = 20971520
+      }
+    }
+  }
+}</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-hocon hljs" data-lang="hocon">{
+  micronaut {
+    http {
+      services {
+        resend {
+          read-timeout = "5s"
+          pool {
+            max-concurrent-http1-connections = 10
+          }
+          max-content-length = 20971520
+        }
+      }
+    }
+  }
+}</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json-config hljs" data-lang="json-config">{
+  "micronaut": {
+    "http": {
+      "services": {
+        "resend": {
+          "read-timeout": "5s",
+          "pool": {
+            "max-concurrent-http1-connections": 10
+          },
+          "max-content-length": 20971520
+        }
+      }
+    }
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p><code>pool.max-concurrent-http1-connections</code> limits the connections to Resend. <code>max-content-length</code> is the largest response the client accepts, 10 MB by default. Increase it if you retrieve emails whose content is larger.</p>
+</div>
+<div class="paragraph">
+<p>If you set <code>micronaut.http.services.resend.url</code>, the HTTP Client sends the requests to that URL instead of the Resend API.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+The URL receives your API key and the content of your emails. Use an <code>https</code> URL to a server you trust, for example a test server in development.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The HTTP Client follows redirects by default. When a redirect leads to another host, it drops the <code>Authorization</code> header, so the API key does not leave, but for a redirected send it posts the email, including its recipients and content, to the new location. The Resend API does not redirect requests, so if your network routes the requests through a proxy, consider setting <code>micronaut.http.services.resend.follow-redirects</code> to <code>false</code>.</p>
+</div>
+</div>
+</div>
+
+<h2 id="javamail"><a class="anchor" href="#javamail"></a>9.7 Jakarta Mail</h2>
 
 <div class='contribute-btn'>
     <button type='button' class='btn btn-default' onclick='window.location.href="https://github.com/micronaut-projects/micronaut-email/edit/3.3.x/src/main/docs/guide/integrations/javamail.adoc"'>
@@ -1712,7 +2156,7 @@ password = "my.password"</code></pre>
 </div>
 </div>
 
-<h2 id="mailpit"><a class="anchor" href="#mailpit"></a>9.7 Mailpit</h2>
+<h2 id="mailpit"><a class="anchor" href="#mailpit"></a>9.8 Mailpit</h2>
 
 <div class='contribute-btn'>
     <button type='button' class='btn btn-default' onclick='window.location.href="https://github.com/micronaut-projects/micronaut-email/edit/3.3.x/src/main/docs/guide/integrations/mailpit.adoc"'>
@@ -1730,7 +2174,7 @@ It acts as an SMTP server, provides a modern web interface to view and test capt
 </blockquote>
 </div>
 
-<h2 id="mailpitDev"><a class="anchor" href="#mailpitDev"></a>9.7.1 Mailpit for Development</h2>
+<h2 id="mailpitDev"><a class="anchor" href="#mailpitDev"></a>9.8.1 Mailpit for Development</h2>
 
 <div class='contribute-btn'>
     <button type='button' class='btn btn-default' onclick='window.location.href="https://github.com/micronaut-projects/micronaut-email/edit/3.3.x/src/main/docs/guide/integrations/mailpit/mailpitDev.adoc"'>
@@ -1863,7 +2307,7 @@ class OrderService {
 </div>
 </div>
 <div class="paragraph">
-<p>You could be sending emails in production with <a href="#ses">Amazon SES</a>, <a href="#postmark">Postmark</a>, <a href="#sendgrid">SendGrid</a>, or <a href="#mailjet">Mailjet</a>,
+<p>You could be sending emails in production with <a href="#ses">Amazon SES</a>, <a href="#postmark">Postmark</a>, <a href="#sendgrid">SendGrid</a>, <a href="#mailjet">Mailjet</a>, or <a href="#resend">Resend</a>,
 and you may wish to send emails to Mailpit while developing the application using <a href="#javamail">Jakarta Mail</a>.</p>
 </div>
 <div class="paragraph">
@@ -1946,6 +2390,7 @@ add a development-only configuration file (e.g., <code>application-dev.propertie
 postmark.enabled=false
 sendgrid.enabled=false
 mailjet.enabled=false
+resend.enabled=false
 javamail.properties.mail.smtp.host=localhost
 javamail.properties.mail.smtp.port=1025</code></pre>
 </div>
@@ -1959,6 +2404,8 @@ postmark:
 sendgrid:
   enabled: false
 mailjet:
+  enabled: false
+resend:
   enabled: false
 javamail:
   properties:
@@ -1980,6 +2427,9 @@ enabled = false
 [mailjet]
 enabled = false
 
+[resend]
+enabled = false
+
 [javamail.properties]
 "mail.smtp.host" = "localhost"
 "mail.smtp.port" = 1025</code></pre>
@@ -1997,6 +2447,9 @@ sendgrid {
   enabled = false
 }
 mailjet {
+  enabled = false
+}
+resend {
   enabled = false
 }
 javamail {
@@ -2020,6 +2473,9 @@ javamail {
     enabled = false
   }
   mailjet {
+    enabled = false
+  }
+  resend {
     enabled = false
   }
   javamail {
@@ -2046,6 +2502,9 @@ javamail {
   "mailjet": {
     "enabled": false
   },
+  "resend": {
+    "enabled": false
+  },
   "javamail": {
     "properties": {
       "mail.smtp.host": "localhost",
@@ -2058,7 +2517,7 @@ javamail {
 </div>
 </div>
 
-<h2 id="mailpitHttpClient"><a class="anchor" href="#mailpitHttpClient"></a>9.7.2 Mailpit HTTP Client</h2>
+<h2 id="mailpitHttpClient"><a class="anchor" href="#mailpitHttpClient"></a>9.8.2 Mailpit HTTP Client</h2>
 
 <div class='contribute-btn'>
     <button type='button' class='btn btn-default' onclick='window.location.href="https://github.com/micronaut-projects/micronaut-email/edit/3.3.x/src/main/docs/guide/integrations/mailpit/mailpitHttpClient.adoc"'>
@@ -2175,7 +2634,7 @@ url = "http://localhost:8025"</code></pre>
 </div>
 </div>
 
-<h2 id="mailpitTest"><a class="anchor" href="#mailpitTest"></a>9.7.3 Mailpit for Testing</h2>
+<h2 id="mailpitTest"><a class="anchor" href="#mailpitTest"></a>9.8.3 Mailpit for Testing</h2>
 
 <div class='contribute-btn'>
     <button type='button' class='btn btn-default' onclick='window.location.href="https://github.com/micronaut-projects/micronaut-email/edit/3.3.x/src/main/docs/guide/integrations/mailpit/mailpitTest.adoc"'>

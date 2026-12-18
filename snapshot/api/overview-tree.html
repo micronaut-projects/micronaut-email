@@ -63,6 +63,8 @@ loadScripts(document, 'script');</script>
 <li><a href="io/micronaut/email/mailpit/client/model/package-tree.html">io.micronaut.email.mailpit.client.model</a>, </li>
 <li><a href="io/micronaut/email/mailtrap/package-tree.html">io.micronaut.email.mailtrap</a>, </li>
 <li><a href="io/micronaut/email/postmark/package-tree.html">io.micronaut.email.postmark</a>, </li>
+<li><a href="io/micronaut/email/resend/package-tree.html">io.micronaut.email.resend</a>, </li>
+<li><a href="io/micronaut/email/resend/model/package-tree.html">io.micronaut.email.resend.model</a>, </li>
 <li><a href="io/micronaut/email/sendgrid/package-tree.html">io.micronaut.email.sendgrid</a>, </li>
 <li><a href="io/micronaut/email/ses/package-tree.html">io.micronaut.email.ses</a>, </li>
 <li><a href="io/micronaut/email/template/package-tree.html">io.micronaut.email.template</a>, </li>
@@ -93,6 +95,7 @@ loadScripts(document, 'script');</script>
 <li class="circle">io.micronaut.email.info.<a href="io/micronaut/email/info/MicronautEmailMailtrapModuleInfo.html" class="type-name-link" title="class in io.micronaut.email.info">MicronautEmailMailtrapModuleInfo</a></li>
 <li class="circle">io.micronaut.email.info.<a href="io/micronaut/email/info/MicronautEmailModuleInfo.html" class="type-name-link" title="class in io.micronaut.email.info">MicronautEmailModuleInfo</a></li>
 <li class="circle">io.micronaut.email.info.<a href="io/micronaut/email/info/MicronautEmailPostmarkModuleInfo.html" class="type-name-link" title="class in io.micronaut.email.info">MicronautEmailPostmarkModuleInfo</a></li>
+<li class="circle">io.micronaut.email.info.<a href="io/micronaut/email/info/MicronautEmailResendModuleInfo.html" class="type-name-link" title="class in io.micronaut.email.info">MicronautEmailResendModuleInfo</a></li>
 <li class="circle">io.micronaut.email.info.<a href="io/micronaut/email/info/MicronautEmailSendgridModuleInfo.html" class="type-name-link" title="class in io.micronaut.email.info">MicronautEmailSendgridModuleInfo</a></li>
 <li class="circle">io.micronaut.email.info.<a href="io/micronaut/email/info/MicronautEmailTemplateModuleInfo.html" class="type-name-link" title="class in io.micronaut.email.info">MicronautEmailTemplateModuleInfo</a></li>
 </ul>
@@ -132,6 +135,8 @@ loadScripts(document, 'script');</script>
 <li class="circle">io.micronaut.email.postmark.<a href="io/micronaut/email/postmark/PostmarkConfigurationProperties.html" class="type-name-link" title="class in io.micronaut.email.postmark">PostmarkConfigurationProperties</a> (implements io.micronaut.email.postmark.<a href="io/micronaut/email/postmark/PostmarkConfiguration.html" title="interface in io.micronaut.email.postmark">PostmarkConfiguration</a>)</li>
 <li class="circle">io.micronaut.email.postmark.<a href="io/micronaut/email/postmark/PostmarkEmailComposer.html" class="type-name-link" title="class in io.micronaut.email.postmark">PostmarkEmailComposer</a> (implements io.micronaut.email.<a href="io/micronaut/email/EmailComposer.html" title="interface in io.micronaut.email">EmailComposer</a>&lt;I&gt;)</li>
 <li class="circle">io.micronaut.email.validation.<a href="io/micronaut/email/validation/RecipientsUtils.html" class="type-name-link" title="class in io.micronaut.email.validation">RecipientsUtils</a></li>
+<li class="circle">io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfigurationProperties.html" class="type-name-link" title="class in io.micronaut.email.resend">ResendConfigurationProperties</a> (implements io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfiguration.html" title="interface in io.micronaut.email.resend">ResendConfiguration</a>)</li>
+<li class="circle">io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></li>
 <li class="circle">io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendGridConfigurationProperties.html" class="type-name-link" title="class in io.micronaut.email.sendgrid">SendGridConfigurationProperties</a> (implements io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendGridConfiguration.html" title="interface in io.micronaut.email.sendgrid">SendGridConfiguration</a>)</li>
 <li class="circle">io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendgridEmailComposer.html" class="type-name-link" title="class in io.micronaut.email.sendgrid">SendgridEmailComposer</a> (implements io.micronaut.email.<a href="io/micronaut/email/EmailComposer.html" title="interface in io.micronaut.email">EmailComposer</a>&lt;I&gt;)</li>
 <li class="circle">io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendgridEmailSender.html" class="type-name-link" title="class in io.micronaut.email.sendgrid">SendgridEmailSender</a> (implements io.micronaut.email.<a href="io/micronaut/email/AsyncTransactionalEmailSender.html" title="interface in io.micronaut.email">AsyncTransactionalEmailSender</a>&lt;I,<wbr>O&gt;, io.micronaut.email.<a href="io/micronaut/email/TransactionalEmailSender.html" title="interface in io.micronaut.email">TransactionalEmailSender</a>&lt;I,<wbr>O&gt;)</li>
@@ -147,7 +152,11 @@ loadScripts(document, 'script');</script>
 <ul>
 <li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/RuntimeException.html" class="type-name-link external-link" title="class or interface in java.lang">RuntimeException</a>
 <ul>
-<li class="circle">io.micronaut.email.<a href="io/micronaut/email/EmailException.html" class="type-name-link" title="class in io.micronaut.email">EmailException</a></li>
+<li class="circle">io.micronaut.email.<a href="io/micronaut/email/EmailException.html" class="type-name-link" title="class in io.micronaut.email">EmailException</a>
+<ul>
+<li class="circle">io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendEmailException.html" class="type-name-link" title="class in io.micronaut.email.resend">ResendEmailException</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -184,7 +193,9 @@ loadScripts(document, 'script');</script>
 </li>
 </ul>
 </li>
+<li class="circle">io.micronaut.email.resend.<a href="io/micronaut/email/resend/ReactiveResendClient.html" class="type-name-link" title="interface in io.micronaut.email.resend">ReactiveResendClient</a></li>
 <li class="circle">io.micronaut.email.validation.<a href="io/micronaut/email/validation/Recipients.html" class="type-name-link" title="interface in io.micronaut.email.validation">Recipients</a></li>
+<li class="circle">io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendClient.html" class="type-name-link" title="interface in io.micronaut.email.resend">ResendClient</a></li>
 <li class="circle">io.micronaut.email.javamail.sender.<a href="io/micronaut/email/javamail/sender/SessionProvider.html" class="type-name-link" title="interface in io.micronaut.email.javamail.sender">SessionProvider</a></li>
 <li class="circle">io.micronaut.core.util.Toggleable
 <ul>
@@ -193,6 +204,7 @@ loadScripts(document, 'script');</script>
 <li class="circle">io.micronaut.email.mailjet.<a href="io/micronaut/email/mailjet/MailjetConfiguration.html" class="type-name-link" title="interface in io.micronaut.email.mailjet">MailjetConfiguration</a></li>
 <li class="circle">io.micronaut.email.mailtrap.<a href="io/micronaut/email/mailtrap/MailtrapConfiguration.html" class="type-name-link" title="interface in io.micronaut.email.mailtrap">MailtrapConfiguration</a></li>
 <li class="circle">io.micronaut.email.postmark.<a href="io/micronaut/email/postmark/PostmarkConfiguration.html" class="type-name-link" title="interface in io.micronaut.email.postmark">PostmarkConfiguration</a></li>
+<li class="circle">io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfiguration.html" class="type-name-link" title="interface in io.micronaut.email.resend">ResendConfiguration</a></li>
 <li class="circle">io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendGridConfiguration.html" class="type-name-link" title="interface in io.micronaut.email.sendgrid">SendGridConfiguration</a></li>
 <li class="circle">io.micronaut.email.ses.<a href="io/micronaut/email/ses/SesConfiguration.html" class="type-name-link" title="interface in io.micronaut.email.ses">SesConfiguration</a></li>
 </ul>
@@ -258,6 +270,13 @@ loadScripts(document, 'script');</script>
 <li class="circle">io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitSpamAssassinResponse.html" class="type-name-link" title="class in io.micronaut.email.mailpit.client.model">MailpitSpamAssassinResponse</a></li>
 <li class="circle">io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitSpamAssassinRule.html" class="type-name-link" title="class in io.micronaut.email.mailpit.client.model">MailpitSpamAssassinRule</a></li>
 <li class="circle">io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitWebUiConfiguration.html" class="type-name-link" title="class in io.micronaut.email.mailpit.client.model">MailpitWebUiConfiguration</a></li>
+<li class="circle">io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendAttachment.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendAttachment</a></li>
+<li class="circle">io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendEmail</a></li>
+<li class="circle">io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></li>
+<li class="circle">io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailResponse.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendEmailResponse</a></li>
+<li class="circle">io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendError.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendError</a></li>
+<li class="circle">io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTag.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendTag</a></li>
+<li class="circle">io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTemplate.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendTemplate</a></li>
 </ul>
 </li>
 </ul>

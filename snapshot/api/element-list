@@ -9,6 +9,8 @@ io.micronaut.email.mailpit.client
 io.micronaut.email.mailpit.client.model
 io.micronaut.email.mailtrap
 io.micronaut.email.postmark
+io.micronaut.email.resend
+io.micronaut.email.resend.model
 io.micronaut.email.sendgrid
 io.micronaut.email.ses
 io.micronaut.email.template

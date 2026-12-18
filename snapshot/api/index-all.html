@@ -59,10 +59,18 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="io/micronaut/email/AbstractTransactionalEmailSender.html#%3Cinit%3E(java.util.concurrent.ExecutorService)" class="member-name-link">AbstractTransactionalEmailSender(ExecutorService)</a> - Constructor for class io.micronaut.email.<a href="io/micronaut/email/AbstractTransactionalEmailSender.html" title="class in io.micronaut.email">AbstractTransactionalEmailSender</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#addBcc(java.lang.String)" class="member-name-link">addBcc(String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#addCc(java.lang.String)" class="member-name-link">addCc(String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#addReplyTo(java.lang.String)" class="member-name-link">addReplyTo(String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitAddress.html#address()" class="member-name-link">address()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitAddress.html" title="class in io.micronaut.email.mailpit.client.model">MailpitAddress</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitAddress.html#param-address"><code>address</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#addTo(java.lang.String)" class="member-name-link">addTo(String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitMessageRelayConfiguration.html#allowedRecipients()" class="member-name-link">allowedRecipients()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitMessageRelayConfiguration.html" title="class in io.micronaut.email.mailpit.client.model">MailpitMessageRelayConfiguration</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitMessageRelayConfiguration.html#param-allowedRecipients"><code>allowedRecipients</code></a> record component.</div>
@@ -97,6 +105,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#attachment(io.micronaut.email.Attachment)" class="member-name-link">attachment(Attachment)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#attachment(io.micronaut.email.resend.model.ResendAttachment)" class="member-name-link">attachment(ResendAttachment)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#attachment(java.util.function.Consumer)" class="member-name-link">attachment(Consumer)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Attachment.html" class="type-name-link" title="class in io.micronaut.email">Attachment</a> - Class in <a href="io/micronaut/email/package-summary.html">io.micronaut.email</a></dt>
@@ -121,6 +131,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendRequest.html#param-attachments"><code>attachments</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#attachments()" class="member-name-link">attachments()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-attachments"><code>attachments</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#attachments(java.util.List)" class="member-name-link">attachments(List)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitChaosTriggers.html#authentication()" class="member-name-link">authentication()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitChaosTriggers.html" title="class in io.micronaut.email.mailpit.client.model">MailpitChaosTriggers</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitChaosTriggers.html#param-authentication"><code>authentication</code></a> record component.</div>
@@ -146,9 +162,19 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendRequest.html#param-bcc"><code>bcc</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#bcc()" class="member-name-link">bcc()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-bcc"><code>bcc</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#bcc()" class="member-name-link">bcc()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-bcc"><code>bcc</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#bcc(io.micronaut.email.Contact)" class="member-name-link">bcc(Contact)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#bcc(java.lang.String)" class="member-name-link">bcc(String)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#bcc(java.util.List)" class="member-name-link">bcc(List)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitMessageRelayConfiguration.html#blockedRecipients()" class="member-name-link">blockedRecipients()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitMessageRelayConfiguration.html" title="class in io.micronaut.email.mailpit.client.model">MailpitMessageRelayConfiguration</a></dt>
 <dd>
@@ -174,11 +200,15 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#build()" class="member-name-link">build()</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#build()" class="member-name-link">build()</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/javamail/sender/authentication/AuthenticatorFactory.html#buildAuthenticator(io.micronaut.email.javamail.sender.authentication.JavaMailAuthenticationConfiguration)" class="member-name-link">buildAuthenticator(JavaMailAuthenticationConfiguration)</a> - Method in class io.micronaut.email.javamail.sender.authentication.<a href="io/micronaut/email/javamail/sender/authentication/AuthenticatorFactory.html" title="class in io.micronaut.email.javamail.sender.authentication">AuthenticatorFactory</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Attachment.html#builder()" class="member-name-link">builder()</a> - Static method in class io.micronaut.email.<a href="io/micronaut/email/Attachment.html" title="class in io.micronaut.email">Attachment</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Email.html#builder()" class="member-name-link">builder()</a> - Static method in class io.micronaut.email.<a href="io/micronaut/email/Email.html" title="class in io.micronaut.email">Email</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#builder()" class="member-name-link">builder()</a> - Static method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Attachment.Builder.html#%3Cinit%3E()" class="member-name-link">Builder()</a> - Constructor for class io.micronaut.email.<a href="io/micronaut/email/Attachment.Builder.html" title="class in io.micronaut.email">Attachment.Builder</a></dt>
 <dd>&nbsp;</dd>
@@ -205,9 +235,19 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendRequest.html#param-cc"><code>cc</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#cc()" class="member-name-link">cc()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-cc"><code>cc</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#cc()" class="member-name-link">cc()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-cc"><code>cc</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#cc(io.micronaut.email.Contact)" class="member-name-link">cc(Contact)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#cc(java.lang.String)" class="member-name-link">cc(String)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#cc(java.util.List)" class="member-name-link">cc(List)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitWebUiConfiguration.html#chaosEnabled()" class="member-name-link">chaosEnabled()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitWebUiConfiguration.html" title="class in io.micronaut.email.mailpit.client.model">MailpitWebUiConfiguration</a></dt>
 <dd>
@@ -253,6 +293,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendAttachment.html#param-content"><code>content</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendAttachment.html#content()" class="member-name-link">content()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendAttachment.html" title="class in io.micronaut.email.resend.model">ResendAttachment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendAttachment.html#param-content"><code>content</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/Attachment.Builder.html#content(byte%5B%5D)" class="member-name-link">content(byte[])</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Attachment.Builder.html" title="class in io.micronaut.email">Attachment.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Attachment.Builder.html#content(java.io.File)" class="member-name-link">content(File)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Attachment.Builder.html" title="class in io.micronaut.email">Attachment.Builder</a></dt>
@@ -267,6 +311,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendAttachment.html#param-contentId"><code>contentId</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendAttachment.html#contentId()" class="member-name-link">contentId()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendAttachment.html" title="class in io.micronaut.email.resend.model">ResendAttachment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendAttachment.html#param-contentId"><code>contentId</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitAttachment.html#contentType()" class="member-name-link">contentType()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitAttachment.html" title="class in io.micronaut.email.mailpit.client.model">MailpitAttachment</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitAttachment.html#param-contentType"><code>contentType</code></a> record component.</div>
@@ -274,6 +322,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitSendAttachment.html#contentType()" class="member-name-link">contentType()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitSendAttachment.html" title="class in io.micronaut.email.mailpit.client.model">MailpitSendAttachment</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendAttachment.html#param-contentType"><code>contentType</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendAttachment.html#contentType()" class="member-name-link">contentType()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendAttachment.html" title="class in io.micronaut.email.resend.model">ResendAttachment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendAttachment.html#param-contentType"><code>contentType</code></a> record component.</div>
 </dd>
 <dt><a href="io/micronaut/email/Attachment.Builder.html#contentType(java.lang.String)" class="member-name-link">contentType(String)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Attachment.Builder.html" title="class in io.micronaut.email">Attachment.Builder</a></dt>
 <dd>&nbsp;</dd>
@@ -288,6 +340,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitMessageSummary.html#created()" class="member-name-link">created()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitMessageSummary.html" title="class in io.micronaut.email.mailpit.client.model">MailpitMessageSummary</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitMessageSummary.html#param-created"><code>created</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#createdAt()" class="member-name-link">createdAt()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-createdAt"><code>createdAt</code></a> record component.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:D">D</h2>
@@ -328,6 +384,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The default enable value.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/ResendConfigurationProperties.html#DEFAULT_ENABLED" class="member-name-link">DEFAULT_ENABLED</a> - Static variable in class io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfigurationProperties.html" title="class in io.micronaut.email.resend">ResendConfigurationProperties</a></dt>
+<dd>
+<div class="block">The default enable value.</div>
+</dd>
 <dt><a href="io/micronaut/email/sendgrid/SendGridConfigurationProperties.html#DEFAULT_ENABLED" class="member-name-link">DEFAULT_ENABLED</a> - Static variable in class io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendGridConfigurationProperties.html" title="class in io.micronaut.email.sendgrid">SendGridConfigurationProperties</a></dt>
 <dd>
 <div class="block">The default enable value.</div>
@@ -339,6 +399,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/micronaut/email/postmark/PostmarkConfigurationProperties.html#DEFAULT_TRACK_OPENS" class="member-name-link">DEFAULT_TRACK_OPENS</a> - Static variable in class io.micronaut.email.postmark.<a href="io/micronaut/email/postmark/PostmarkConfigurationProperties.html" title="class in io.micronaut.email.postmark">PostmarkConfigurationProperties</a></dt>
 <dd>
 <div class="block">The default track opens value.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ResendClient.html#DEFAULT_URL" class="member-name-link">DEFAULT_URL</a> - Static variable in interface io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendClient.html" title="interface in io.micronaut.email.resend">ResendClient</a></dt>
+<dd>
+<div class="block">Resend API URL.</div>
 </dd>
 <dt><a href="io/micronaut/email/mailjet/MailjetConfigurationProperties.html#DEFAULT_VERSION" class="member-name-link">DEFAULT_VERSION</a> - Static variable in class io.micronaut.email.mailjet.<a href="io/micronaut/email/mailjet/MailjetConfigurationProperties.html" title="class in io.micronaut.email.mailjet">MailjetConfigurationProperties</a></dt>
 <dd>
@@ -577,6 +641,34 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendAttachment.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendAttachment.html" title="class in io.micronaut.email.resend.model">ResendAttachment</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailResponse.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailResponse.html" title="class in io.micronaut.email.resend.model">ResendEmailResponse</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendError.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendError.html" title="class in io.micronaut.email.resend.model">ResendError</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTag.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTag.html" title="class in io.micronaut.email.resend.model">ResendTag</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTemplate.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTemplate.html" title="class in io.micronaut.email.resend.model">ResendTemplate</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitSpamAssassinResponse.html#error()" class="member-name-link">error()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitSpamAssassinResponse.html" title="class in io.micronaut.email.mailpit.client.model">MailpitSpamAssassinResponse</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSpamAssassinResponse.html#param-error"><code>error</code></a> record component.</div>
@@ -604,6 +696,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendAttachment.html#param-filename"><code>filename</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendAttachment.html#filename()" class="member-name-link">filename()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendAttachment.html" title="class in io.micronaut.email.resend.model">ResendAttachment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendAttachment.html#param-filename"><code>filename</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/Attachment.Builder.html#filename(java.lang.String)" class="member-name-link">filename(String)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Attachment.Builder.html" title="class in io.micronaut.email">Attachment.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitAttachment.html#fileName()" class="member-name-link">fileName()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitAttachment.html" title="class in io.micronaut.email.mailpit.client.model">MailpitAttachment</a></dt>
@@ -626,9 +722,19 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendRequest.html#param-from"><code>from</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#from()" class="member-name-link">from()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-from"><code>from</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#from()" class="member-name-link">from()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-from"><code>from</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#from(io.micronaut.email.Contact)" class="member-name-link">from(Contact)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#from(java.lang.String)" class="member-name-link">from(String)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#from(java.lang.String)" class="member-name-link">from(String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/configuration/FromConfiguration.html" class="type-name-link" title="interface in io.micronaut.email.configuration">FromConfiguration</a> - Interface in <a href="io/micronaut/email/configuration/package-summary.html">io.micronaut.email.configuration</a></dt>
 <dd>
@@ -660,6 +766,12 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/micronaut/email/mailjet/MailjetConfiguration.html#getApiKey()" class="member-name-link">getApiKey()</a> - Method in interface io.micronaut.email.mailjet.<a href="io/micronaut/email/mailjet/MailjetConfiguration.html" title="interface in io.micronaut.email.mailjet">MailjetConfiguration</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailjet/MailjetConfigurationProperties.html#getApiKey()" class="member-name-link">getApiKey()</a> - Method in class io.micronaut.email.mailjet.<a href="io/micronaut/email/mailjet/MailjetConfigurationProperties.html" title="class in io.micronaut.email.mailjet">MailjetConfigurationProperties</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/ResendConfiguration.html#getApiKey()" class="member-name-link">getApiKey()</a> - Method in interface io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfiguration.html" title="interface in io.micronaut.email.resend">ResendConfiguration</a></dt>
+<dd>
+<div class="block">Returns the Resend API key, set with <code>resend.api-key</code>.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ResendConfigurationProperties.html#getApiKey()" class="member-name-link">getApiKey()</a> - Method in class io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfigurationProperties.html" title="class in io.micronaut.email.resend">ResendConfigurationProperties</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/sendgrid/SendGridConfiguration.html#getApiKey()" class="member-name-link">getApiKey()</a> - Method in interface io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendGridConfiguration.html" title="interface in io.micronaut.email.sendgrid">SendGridConfiguration</a></dt>
 <dd>&nbsp;</dd>
@@ -717,6 +829,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Contact.html#getEmail()" class="member-name-link">getEmail()</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Contact.html" title="class in io.micronaut.email">Contact</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/ResendEmailException.html#getError()" class="member-name-link">getError()</a> - Method in exception class io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendEmailException.html" title="class in io.micronaut.email.resend">ResendEmailException</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Attachment.html#getFilename()" class="member-name-link">getFilename()</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Attachment.html" title="class in io.micronaut.email">Attachment</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/configuration/FromConfiguration.html#getFrom()" class="member-name-link">getFrom()</a> - Method in interface io.micronaut.email.configuration.<a href="io/micronaut/email/configuration/FromConfiguration.html" title="interface in io.micronaut.email.configuration">FromConfiguration</a></dt>
@@ -732,6 +846,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/micronaut/email/MultipartBody.html#getHtml()" class="member-name-link">getHtml()</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/MultipartBody.html" title="class in io.micronaut.email">MultipartBody</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Attachment.html#getId()" class="member-name-link">getId()</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Attachment.html" title="class in io.micronaut.email">Attachment</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#getIdempotencyKey()" class="member-name-link">getIdempotencyKey()</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/MailpitClient.html#getInfo()" class="member-name-link">getInfo()</a> - Method in interface io.micronaut.email.mailpit.client.<a href="io/micronaut/email/mailpit/client/MailpitClient.html" title="interface in io.micronaut.email.mailpit.client">MailpitClient</a></dt>
 <dd>
@@ -812,6 +928,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns this email's "Reply-To" addresses.</div>
 </dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#getReplyToList()" class="member-name-link">getReplyToList()</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/ResendEmailException.html#getStatusCode()" class="member-name-link">getStatusCode()</a> - Method in exception class io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendEmailException.html" title="class in io.micronaut.email.resend">ResendEmailException</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#getSubject()" class="member-name-link">getSubject()</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
 <dd>&nbsp;</dd>
@@ -984,9 +1102,43 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns a hash code value for this object.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendAttachment.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendAttachment.html" title="class in io.micronaut.email.resend.model">ResendAttachment</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailResponse.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailResponse.html" title="class in io.micronaut.email.resend.model">ResendEmailResponse</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendError.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendError.html" title="class in io.micronaut.email.resend.model">ResendError</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTag.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTag.html" title="class in io.micronaut.email.resend.model">ResendTag</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTemplate.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTemplate.html" title="class in io.micronaut.email.resend.model">ResendTemplate</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitListUnsubscribe.html#header()" class="member-name-link">header()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitListUnsubscribe.html" title="class in io.micronaut.email.mailpit.client.model">MailpitListUnsubscribe</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitListUnsubscribe.html#param-header"><code>header</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#header(java.lang.String,java.lang.String)" class="member-name-link">header(String, String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/ResendClient.html#HEADER_IDEMPOTENCY_KEY" class="member-name-link">HEADER_IDEMPOTENCY_KEY</a> - Static variable in interface io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendClient.html" title="interface in io.micronaut.email.resend">ResendClient</a></dt>
+<dd>
+<div class="block">Idempotency key HTTP header name.</div>
 </dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitListUnsubscribe.html#headerPost()" class="member-name-link">headerPost()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitListUnsubscribe.html" title="class in io.micronaut.email.mailpit.client.model">MailpitListUnsubscribe</a></dt>
 <dd>
@@ -996,6 +1148,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendRequest.html#param-headers"><code>headers</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#headers()" class="member-name-link">headers()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-headers"><code>headers</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#headers(java.util.Map)" class="member-name-link">headers(Map)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitWebUiConfiguration.html#hideDeleteAllButton()" class="member-name-link">hideDeleteAllButton()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitWebUiConfiguration.html" title="class in io.micronaut.email.mailpit.client.model">MailpitWebUiConfiguration</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitWebUiConfiguration.html#param-hideDeleteAllButton"><code>hideDeleteAllButton</code></a> record component.</div>
@@ -1008,6 +1166,16 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendRequest.html#param-html"><code>html</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#html()" class="member-name-link">html()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-html"><code>html</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#html()" class="member-name-link">html()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-html"><code>html</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#html(java.lang.String)" class="member-name-link">html(String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/BodyType.html#HTML" class="member-name-link">HTML</a> - Enum constant in enum class io.micronaut.email.<a href="io/micronaut/email/BodyType.html" title="enum class in io.micronaut.email">BodyType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/TrackLinks.html#HTML" class="member-name-link">HTML</a> - Enum constant in enum class io.micronaut.email.<a href="io/micronaut/email/TrackLinks.html" title="enum class in io.micronaut.email">TrackLinks</a></dt>
@@ -1037,8 +1205,24 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendResponse.html#param-id"><code>id</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#id()" class="member-name-link">id()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-id"><code>id</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailResponse.html#id()" class="member-name-link">id()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailResponse.html" title="class in io.micronaut.email.resend.model">ResendEmailResponse</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailResponse.html#param-id"><code>id</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTemplate.html#id()" class="member-name-link">id()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTemplate.html" title="class in io.micronaut.email.resend.model">ResendTemplate</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendTemplate.html#param-id"><code>id</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/Attachment.Builder.html#id(java.lang.String)" class="member-name-link">id(String)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Attachment.Builder.html" title="class in io.micronaut.email">Attachment.Builder</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#idempotencyKey(java.lang.String)" class="member-name-link">idempotencyKey(String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>
+<div class="block">The idempotency key is sent as the <code>Idempotency-Key</code> HTTP header.</div>
+</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitDeleteMessagesRequest.html#ids()" class="member-name-link">ids()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitDeleteMessagesRequest.html" title="class in io.micronaut.email.mailpit.client.model">MailpitDeleteMessagesRequest</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitDeleteMessagesRequest.html#param-ids"><code>ids</code></a> record component.</div>
@@ -1093,6 +1277,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><a href="https://postmarkapp.com">Postmark</a> integration related classes.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/package-summary.html">io.micronaut.email.resend</a> - package io.micronaut.email.resend</dt>
+<dd>
+<div class="block">Classes related with Resend integration.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/package-summary.html">io.micronaut.email.resend.model</a> - package io.micronaut.email.resend.model</dt>
+<dd>
+<div class="block">Request and response models of the Resend API.</div>
+</dd>
 <dt><a href="io/micronaut/email/sendgrid/package-summary.html">io.micronaut.email.sendgrid</a> - package io.micronaut.email.sendgrid</dt>
 <dd>
 <div class="block"><a href="https://sendgrid.com">SendGrid</a> integration related classes.</div>
@@ -1114,6 +1306,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/micronaut/email/mailjet/MailjetConfigurationProperties.html#isEnabled()" class="member-name-link">isEnabled()</a> - Method in class io.micronaut.email.mailjet.<a href="io/micronaut/email/mailjet/MailjetConfigurationProperties.html" title="class in io.micronaut.email.mailjet">MailjetConfigurationProperties</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/postmark/PostmarkConfigurationProperties.html#isEnabled()" class="member-name-link">isEnabled()</a> - Method in class io.micronaut.email.postmark.<a href="io/micronaut/email/postmark/PostmarkConfigurationProperties.html" title="class in io.micronaut.email.postmark">PostmarkConfigurationProperties</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/ResendConfigurationProperties.html#isEnabled()" class="member-name-link">isEnabled()</a> - Method in class io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfigurationProperties.html" title="class in io.micronaut.email.resend">ResendConfigurationProperties</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/sendgrid/SendGridConfigurationProperties.html#isEnabled()" class="member-name-link">isEnabled()</a> - Method in class io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendGridConfigurationProperties.html" title="class in io.micronaut.email.sendgrid">SendGridConfigurationProperties</a></dt>
 <dd>&nbsp;</dd>
@@ -1171,6 +1365,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitWebUiConfiguration.html#label()" class="member-name-link">label()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitWebUiConfiguration.html" title="class in io.micronaut.email.mailpit.client.model">MailpitWebUiConfiguration</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitWebUiConfiguration.html#param-label"><code>label</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#lastEvent()" class="member-name-link">lastEvent()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-lastEvent"><code>lastEvent</code></a> record component.</div>
 </dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitAppInformation.html#latestVersion()" class="member-name-link">latestVersion()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitAppInformation.html" title="class in io.micronaut.email.mailpit.client.model">MailpitAppInformation</a></dt>
 <dd>
@@ -1505,6 +1703,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitRuntimeStats.html#param-memory"><code>memory</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendError.html#message()" class="member-name-link">message()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendError.html" title="class in io.micronaut.email.resend.model">ResendError</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendError.html#param-message"><code>message</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/validation/AnyRecipient.html#message()" class="member-name-link">message()</a> - Element in annotation interface io.micronaut.email.validation.<a href="io/micronaut/email/validation/AnyRecipient.html" title="annotation interface in io.micronaut.email.validation">AnyRecipient</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/validation/AnyRecipient.html#MESSAGE" class="member-name-link">MESSAGE</a> - Static variable in annotation interface io.micronaut.email.validation.<a href="io/micronaut/email/validation/AnyRecipient.html" title="annotation interface in io.micronaut.email.validation">AnyRecipient</a></dt>
@@ -1579,6 +1781,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/info/MicronautEmailPostmarkModuleInfo.html#%3Cinit%3E()" class="member-name-link">MicronautEmailPostmarkModuleInfo()</a> - Constructor for class io.micronaut.email.info.<a href="io/micronaut/email/info/MicronautEmailPostmarkModuleInfo.html" title="class in io.micronaut.email.info">MicronautEmailPostmarkModuleInfo</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/info/MicronautEmailResendModuleInfo.html" class="type-name-link" title="class in io.micronaut.email.info">MicronautEmailResendModuleInfo</a> - Class in <a href="io/micronaut/email/info/package-summary.html">io.micronaut.email.info</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/info/MicronautEmailResendModuleInfo.html#%3Cinit%3E()" class="member-name-link">MicronautEmailResendModuleInfo()</a> - Constructor for class io.micronaut.email.info.<a href="io/micronaut/email/info/MicronautEmailResendModuleInfo.html" title="class in io.micronaut.email.info">MicronautEmailResendModuleInfo</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/info/MicronautEmailSendgridModuleInfo.html" class="type-name-link" title="class in io.micronaut.email.info">MicronautEmailSendgridModuleInfo</a> - Class in <a href="io/micronaut/email/info/package-summary.html">io.micronaut.email.info</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/info/MicronautEmailSendgridModuleInfo.html#%3Cinit%3E()" class="member-name-link">MicronautEmailSendgridModuleInfo()</a> - Constructor for class io.micronaut.email.info.<a href="io/micronaut/email/info/MicronautEmailSendgridModuleInfo.html" title="class in io.micronaut.email.info">MicronautEmailSendgridModuleInfo</a></dt>
@@ -1623,6 +1829,14 @@ same body content.</div>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSpamAssassinRule.html#param-name"><code>name</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendError.html#name()" class="member-name-link">name()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendError.html" title="class in io.micronaut.email.resend.model">ResendError</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendError.html#param-name"><code>name</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTag.html#name()" class="member-name-link">name()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTag.html" title="class in io.micronaut.email.resend.model">ResendTag</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendTag.html#param-name"><code>name</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/javamail/sender/JavaxEmailSender.html#NAME" class="member-name-link">NAME</a> - Static variable in class io.micronaut.email.javamail.sender.<a href="io/micronaut/email/javamail/sender/JavaxEmailSender.html" title="class in io.micronaut.email.javamail.sender">JavaxEmailSender</a></dt>
 <dd>
 <div class="block"><a href="io/micronaut/email/javamail/sender/JavaxEmailSender.html" title="class in io.micronaut.email.javamail.sender"><code>JavaxEmailSender</code></a> name.</div>
@@ -1662,6 +1876,10 @@ same body content.</div>
 </dl>
 <h2 class="title" id="I:O">O</h2>
 <dl class="index">
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#object()" class="member-name-link">object()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-object"><code>object</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitMessageRelayConfiguration.html#overrideFrom()" class="member-name-link">overrideFrom()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitMessageRelayConfiguration.html" title="class in io.micronaut.email.mailpit.client.model">MailpitMessageRelayConfiguration</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitMessageRelayConfiguration.html#param-overrideFrom"><code>overrideFrom</code></a> record component.</div>
@@ -1680,6 +1898,10 @@ same body content.</div>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitAttachment.html#partId()" class="member-name-link">partId()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitAttachment.html" title="class in io.micronaut.email.mailpit.client.model">MailpitAttachment</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitAttachment.html#param-partId"><code>partId</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendAttachment.html#path()" class="member-name-link">path()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendAttachment.html" title="class in io.micronaut.email.resend.model">ResendAttachment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendAttachment.html#param-path"><code>path</code></a> record component.</div>
 </dd>
 <dt><a href="io/micronaut/email/validation/AnyRecipient.html#payload()" class="member-name-link">payload()</a> - Element in annotation interface io.micronaut.email.validation.<a href="io/micronaut/email/validation/AnyRecipient.html" title="annotation interface in io.micronaut.email.validation">AnyRecipient</a></dt>
 <dd>&nbsp;</dd>
@@ -1737,6 +1959,10 @@ same body content.</div>
 <dd>
 <div class="block">postmark prefix.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/ResendConfiguration.html#PREFIX" class="member-name-link">PREFIX</a> - Static variable in interface io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfiguration.html" title="interface in io.micronaut.email.resend">ResendConfiguration</a></dt>
+<dd>
+<div class="block">Resend prefix.</div>
+</dd>
 <dt><a href="io/micronaut/email/sendgrid/SendGridConfigurationProperties.html#PREFIX" class="member-name-link">PREFIX</a> - Static variable in class io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendGridConfigurationProperties.html" title="class in io.micronaut.email.sendgrid">SendGridConfigurationProperties</a></dt>
 <dd>
 <div class="block">sendgrid prefix.</div>
@@ -1757,9 +1983,17 @@ same body content.</div>
 <dd>
 <div class="block">mailtrap prefix.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/ResendConfiguration.html#PROPERTY_ENABLED" class="member-name-link">PROPERTY_ENABLED</a> - Static variable in interface io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfiguration.html" title="interface in io.micronaut.email.resend">ResendConfiguration</a></dt>
+<dd>
+<div class="block">Property to enable or disable the Resend integration.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:R">R</h2>
 <dl class="index">
+<dt><a href="io/micronaut/email/resend/ReactiveResendClient.html" class="type-name-link" title="interface in io.micronaut.email.resend">ReactiveResendClient</a> - Interface in <a href="io/micronaut/email/resend/package-summary.html">io.micronaut.email.resend</a></dt>
+<dd>
+<div class="block">Non-blocking declarative HTTP client for the Resend API.</div>
+</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitMessageSummary.html#read()" class="member-name-link">read()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitMessageSummary.html" title="class in io.micronaut.email.mailpit.client.model">MailpitMessageSummary</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitMessageSummary.html#param-read"><code>read</code></a> record component.</div>
@@ -1816,10 +2050,100 @@ same body content.</div>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendRequest.html#param-replyTo"><code>replyTo</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#replyTo()" class="member-name-link">replyTo()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-replyTo"><code>replyTo</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#replyTo()" class="member-name-link">replyTo()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-replyTo"><code>replyTo</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#replyTo(io.micronaut.email.Contact)" class="member-name-link">replyTo(Contact)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#replyTo(java.lang.String)" class="member-name-link">replyTo(String)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#replyTo(java.util.List)" class="member-name-link">replyTo(List)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendAttachment.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendAttachment</a> - Record Class in <a href="io/micronaut/email/resend/model/package-summary.html">io.micronaut.email.resend.model</a></dt>
+<dd>
+<div class="block">An attachment of a Resend email.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendAttachment.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">ResendAttachment(String, String, String, String, String)</a> - Constructor for record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendAttachment.html" title="class in io.micronaut.email.resend.model">ResendAttachment</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>ResendAttachment</code> record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ResendClient.html" class="type-name-link" title="interface in io.micronaut.email.resend">ResendClient</a> - Interface in <a href="io/micronaut/email/resend/package-summary.html">io.micronaut.email.resend</a></dt>
+<dd>
+<div class="block">Blocking declarative HTTP client for the Resend API.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ResendConfiguration.html" class="type-name-link" title="interface in io.micronaut.email.resend">ResendConfiguration</a> - Interface in <a href="io/micronaut/email/resend/package-summary.html">io.micronaut.email.resend</a></dt>
+<dd>
+<div class="block">Resend configuration.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ResendConfigurationProperties.html" class="type-name-link" title="class in io.micronaut.email.resend">ResendConfigurationProperties</a> - Class in <a href="io/micronaut/email/resend/package-summary.html">io.micronaut.email.resend</a></dt>
+<dd>
+<div class="block"><code>ConfigurationProperties</code> implementation of <a href="io/micronaut/email/resend/ResendConfiguration.html" title="interface in io.micronaut.email.resend"><code>ResendConfiguration</code></a>.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ResendConfigurationProperties.html#%3Cinit%3E()" class="member-name-link">ResendConfigurationProperties()</a> - Constructor for class io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfigurationProperties.html" title="class in io.micronaut.email.resend">ResendConfigurationProperties</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendEmail</a> - Record Class in <a href="io/micronaut/email/resend/model/package-summary.html">io.micronaut.email.resend.model</a></dt>
+<dd>
+<div class="block">Response of the Resend retrieve email API.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#%3Cinit%3E(java.lang.String,java.lang.String,java.util.List,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.List,java.util.List,java.util.List,java.lang.String,java.lang.String,java.util.List)" class="member-name-link">ResendEmail(String, String, List, String, String, String, String, String, List, List, List, String, String, List)</a> - Constructor for record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>ResendEmail</code> record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ResendEmailException.html" class="type-name-link" title="class in io.micronaut.email.resend">ResendEmailException</a> - Exception Class in <a href="io/micronaut/email/resend/package-summary.html">io.micronaut.email.resend</a></dt>
+<dd>
+<div class="block">Exception thrown when Resend responds with an error.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ResendEmailException.html#%3Cinit%3E(java.lang.String,int,io.micronaut.email.resend.model.ResendError,java.lang.Throwable)" class="member-name-link">ResendEmailException(String, int, ResendError, Throwable)</a> - Constructor for exception class io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendEmailException.html" title="class in io.micronaut.email.resend">ResendEmailException</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a> - Record Class in <a href="io/micronaut/email/resend/model/package-summary.html">io.micronaut.email.resend.model</a></dt>
+<dd>
+<div class="block">Request of the Resend send email API.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#%3Cinit%3E(java.lang.String,java.util.List,java.lang.String,java.util.List,java.util.List,java.util.List,java.lang.String,java.lang.String,java.util.Map,java.util.List,java.util.List,java.lang.String,java.lang.String,io.micronaut.email.resend.model.ResendTemplate)" class="member-name-link">ResendEmailRequest(String, List, String, List, List, List, String, String, Map, List, List, String, String, ResendTemplate)</a> - Constructor for record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>ResendEmailRequest</code> record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a> - Class in <a href="io/micronaut/email/resend/model/package-summary.html">io.micronaut.email.resend.model</a></dt>
+<dd>
+<div class="block"><a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model"><code>ResendEmailRequest</code></a> builder.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailResponse.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendEmailResponse</a> - Record Class in <a href="io/micronaut/email/resend/model/package-summary.html">io.micronaut.email.resend.model</a></dt>
+<dd>
+<div class="block">Response of the Resend send email API.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailResponse.html#%3Cinit%3E(java.lang.String)" class="member-name-link">ResendEmailResponse(String)</a> - Constructor for record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailResponse.html" title="class in io.micronaut.email.resend.model">ResendEmailResponse</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>ResendEmailResponse</code> record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendError.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendError</a> - Record Class in <a href="io/micronaut/email/resend/model/package-summary.html">io.micronaut.email.resend.model</a></dt>
+<dd>
+<div class="block">Error response of the Resend API.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendError.html#%3Cinit%3E(java.lang.Integer,java.lang.String,java.lang.String)" class="member-name-link">ResendError(Integer, String, String)</a> - Constructor for record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendError.html" title="class in io.micronaut.email.resend.model">ResendError</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>ResendError</code> record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTag.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendTag</a> - Record Class in <a href="io/micronaut/email/resend/model/package-summary.html">io.micronaut.email.resend.model</a></dt>
+<dd>
+<div class="block">A tag of a Resend email.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTag.html#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">ResendTag(String, String)</a> - Constructor for record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTag.html" title="class in io.micronaut.email.resend.model">ResendTag</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>ResendTag</code> record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTemplate.html" class="type-name-link" title="class in io.micronaut.email.resend.model">ResendTemplate</a> - Record Class in <a href="io/micronaut/email/resend/model/package-summary.html">io.micronaut.email.resend.model</a></dt>
+<dd>
+<div class="block">A published Resend template.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTemplate.html#%3Cinit%3E(java.lang.String,java.util.Map)" class="member-name-link">ResendTemplate(String, Map)</a> - Constructor for record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTemplate.html" title="class in io.micronaut.email.resend.model">ResendTemplate</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>ResendTemplate</code> record class.</div>
+</dd>
 <dt><a href="io/micronaut/email/template/DefaultTemplateBodyDecorator.html#resolveViewsRenderer(io.micronaut.email.BodyType,java.lang.String,java.lang.Object)" class="member-name-link">resolveViewsRenderer(BodyType, String, Object)</a> - Method in class io.micronaut.email.template.<a href="io/micronaut/email/template/DefaultTemplateBodyDecorator.html" title="class in io.micronaut.email.template">DefaultTemplateBodyDecorator</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/template/TemplateBodyDecorator.html#resolveViewsRenderer(io.micronaut.email.BodyType,java.lang.String,java.lang.Object)" class="member-name-link">resolveViewsRenderer(BodyType, String, Object)</a> - Method in interface io.micronaut.email.template.<a href="io/micronaut/email/template/TemplateBodyDecorator.html" title="interface in io.micronaut.email.template">TemplateBodyDecorator</a></dt>
@@ -1827,6 +2151,14 @@ same body content.</div>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitHtmlCheckWarning.html#results()" class="member-name-link">results()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitHtmlCheckWarning.html" title="class in io.micronaut.email.mailpit.client.model">MailpitHtmlCheckWarning</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitHtmlCheckWarning.html#param-results"><code>results</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ReactiveResendClient.html#retrieve(java.lang.String,java.lang.String)" class="member-name-link">retrieve(String, String)</a> - Method in interface io.micronaut.email.resend.<a href="io/micronaut/email/resend/ReactiveResendClient.html" title="interface in io.micronaut.email.resend">ReactiveResendClient</a></dt>
+<dd>
+<div class="block">Retrieves a single email without blocking.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ResendClient.html#retrieve(java.lang.String,java.lang.String)" class="member-name-link">retrieve(String, String)</a> - Method in interface io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendClient.html" title="interface in io.micronaut.email.resend">ResendClient</a></dt>
+<dd>
+<div class="block">Retrieves a single email.</div>
 </dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitMessage.html#returnPath()" class="member-name-link">returnPath()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitMessage.html" title="class in io.micronaut.email.mailpit.client.model">MailpitMessage</a></dt>
 <dd>
@@ -1849,6 +2181,21 @@ same body content.</div>
 </dl>
 <h2 class="title" id="I:S">S</h2>
 <dl class="index">
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#scheduledAt()" class="member-name-link">scheduledAt()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-scheduledAt"><code>scheduledAt</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#scheduledAt()" class="member-name-link">scheduledAt()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-scheduledAt"><code>scheduledAt</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#scheduledAt(java.lang.String)" class="member-name-link">scheduledAt(String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>
+<div class="block">To clear a schedule, pass a typed <code>null</code>, such as <code>scheduledAt((String) null)</code>: a bare <code>null</code>
+matches both <code>scheduledAt</code> methods.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#scheduledAt(java.time.Instant)" class="member-name-link">scheduledAt(Instant)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitHtmlCheckWarning.html#score()" class="member-name-link">score()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitHtmlCheckWarning.html" title="class in io.micronaut.email.mailpit.client.model">MailpitHtmlCheckWarning</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitHtmlCheckWarning.html#param-score"><code>score</code></a> record component.</div>
@@ -1903,6 +2250,10 @@ same body content.</div>
 <dd>
 <div class="block">Sends a message through Mailpit's HTTP send API.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/ResendClient.html#send(java.lang.String,java.lang.String,io.micronaut.email.resend.model.ResendEmailRequest)" class="member-name-link">send(String, String, ResendEmailRequest)</a> - Method in interface io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendClient.html" title="interface in io.micronaut.email.resend">ResendClient</a></dt>
+<dd>
+<div class="block">Sends an email.</div>
+</dd>
 <dt><a href="io/micronaut/email/AsyncTransactionalEmailSender.html#sendAsync(io.micronaut.email.Email)" class="member-name-link">sendAsync(Email)</a> - Method in interface io.micronaut.email.<a href="io/micronaut/email/AsyncTransactionalEmailSender.html" title="interface in io.micronaut.email">AsyncTransactionalEmailSender</a></dt>
 <dd>
 <div class="block">Sends an email.</div>
@@ -1931,6 +2282,10 @@ same body content.</div>
 </dd>
 <dt><a href="io/micronaut/email/DefaultAsyncEmailSender.html#sendAsync(io.micronaut.email.Email.Builder,java.util.function.Consumer)" class="member-name-link">sendAsync(Email.Builder, Consumer)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/DefaultAsyncEmailSender.html" title="class in io.micronaut.email">DefaultAsyncEmailSender</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/ReactiveResendClient.html#sendAsync(java.lang.String,java.lang.String,io.micronaut.email.resend.model.ResendEmailRequest)" class="member-name-link">sendAsync(String, String, ResendEmailRequest)</a> - Method in interface io.micronaut.email.resend.<a href="io/micronaut/email/resend/ReactiveResendClient.html" title="interface in io.micronaut.email.resend">ReactiveResendClient</a></dt>
+<dd>
+<div class="block">Sends an email without blocking.</div>
+</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitChaosTriggers.html#sender()" class="member-name-link">sender()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitChaosTriggers.html" title="class in io.micronaut.email.mailpit.client.model">MailpitChaosTriggers</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitChaosTriggers.html#param-sender"><code>sender</code></a> record component.</div>
@@ -1960,6 +2315,10 @@ same body content.</div>
 <dt><a href="io/micronaut/email/sendgrid/SendgridEmailSender.html#%3Cinit%3E(io.micronaut.email.sendgrid.SendGridConfiguration,io.micronaut.email.sendgrid.SendgridEmailComposer)" class="member-name-link">SendgridEmailSender(SendGridConfiguration, SendgridEmailComposer)</a> - Constructor for class io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendgridEmailSender.html" title="class in io.micronaut.email.sendgrid">SendgridEmailSender</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span></div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ResendClient.html#SERVICE_ID" class="member-name-link">SERVICE_ID</a> - Static variable in interface io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendClient.html" title="interface in io.micronaut.email.resend">ResendClient</a></dt>
+<dd>
+<div class="block">HTTP Client service ID.</div>
 </dd>
 <dt><a href="io/micronaut/email/ses/SesConfiguration.html" class="type-name-link" title="interface in io.micronaut.email.ses">SesConfiguration</a> - Interface in <a href="io/micronaut/email/ses/package-summary.html">io.micronaut.email.ses</a></dt>
 <dd>
@@ -1995,6 +2354,10 @@ same body content.</div>
 </dd>
 <dt><a href="io/micronaut/email/sendgrid/SendGridConfigurationProperties.html#setApiKey(java.lang.String)" class="member-name-link">setApiKey(String)</a> - Method in class io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendGridConfigurationProperties.html" title="class in io.micronaut.email.sendgrid">SendGridConfigurationProperties</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/ResendConfigurationProperties.html#setApiKey(java.lang.String)" class="member-name-link">setApiKey(String)</a> - Method in class io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfigurationProperties.html" title="class in io.micronaut.email.resend">ResendConfigurationProperties</a></dt>
+<dd>
+<div class="block">Resend API key.</div>
+</dd>
 <dt><a href="io/micronaut/email/mailjet/MailjetConfigurationProperties.html#setApiSecret(java.lang.String)" class="member-name-link">setApiSecret(String)</a> - Method in class io.micronaut.email.mailjet.<a href="io/micronaut/email/mailjet/MailjetConfigurationProperties.html" title="class in io.micronaut.email.mailjet">MailjetConfigurationProperties</a></dt>
 <dd>
 <div class="block">Mailjet API Secret.</div>
@@ -2028,6 +2391,10 @@ same body content.</div>
 <dt><a href="io/micronaut/email/postmark/PostmarkConfigurationProperties.html#setEnabled(boolean)" class="member-name-link">setEnabled(boolean)</a> - Method in class io.micronaut.email.postmark.<a href="io/micronaut/email/postmark/PostmarkConfigurationProperties.html" title="class in io.micronaut.email.postmark">PostmarkConfigurationProperties</a></dt>
 <dd>
 <div class="block">If Postmark integration is enabled.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/ResendConfigurationProperties.html#setEnabled(boolean)" class="member-name-link">setEnabled(boolean)</a> - Method in class io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendConfigurationProperties.html" title="class in io.micronaut.email.resend">ResendConfigurationProperties</a></dt>
+<dd>
+<div class="block">If Resend integration is enabled.</div>
 </dd>
 <dt><a href="io/micronaut/email/sendgrid/SendGridConfigurationProperties.html#setEnabled(boolean)" class="member-name-link">setEnabled(boolean)</a> - Method in class io.micronaut.email.sendgrid.<a href="io/micronaut/email/sendgrid/SendGridConfigurationProperties.html" title="class in io.micronaut.email.sendgrid">SendGridConfigurationProperties</a></dt>
 <dd>
@@ -2153,6 +2520,10 @@ same body content.</div>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitLink.html#param-statusCode"><code>statusCode</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendError.html#statusCode()" class="member-name-link">statusCode()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendError.html" title="class in io.micronaut.email.resend.model">ResendError</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendError.html#param-statusCode"><code>statusCode</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/StringBody.html" class="type-name-link" title="class in io.micronaut.email">StringBody</a> - Class in <a href="io/micronaut/email/package-summary.html">io.micronaut.email</a></dt>
 <dd>
 <div class="block">Email body backed by a String.</div>
@@ -2173,7 +2544,17 @@ same body content.</div>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendRequest.html#param-subject"><code>subject</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#subject()" class="member-name-link">subject()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-subject"><code>subject</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#subject()" class="member-name-link">subject()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-subject"><code>subject</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#subject(java.lang.String)" class="member-name-link">subject(String)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#subject(java.lang.String)" class="member-name-link">subject(String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitHtmlCheckResult.html#support()" class="member-name-link">support()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitHtmlCheckResult.html" title="class in io.micronaut.email.mailpit.client.model">MailpitHtmlCheckResult</a></dt>
 <dd>
@@ -2190,6 +2571,8 @@ same body content.</div>
 </dl>
 <h2 class="title" id="I:T">T</h2>
 <dl class="index">
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#tag(java.lang.String,java.lang.String)" class="member-name-link">tag(String, String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitAppInformation.html#tags()" class="member-name-link">tags()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitAppInformation.html" title="class in io.micronaut.email.mailpit.client.model">MailpitAppInformation</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitAppInformation.html#param-tags"><code>tags</code></a> record component.</div>
@@ -2218,6 +2601,22 @@ same body content.</div>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSetTagsRequest.html#param-tags"><code>tags</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#tags()" class="member-name-link">tags()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-tags"><code>tags</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#tags()" class="member-name-link">tags()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-tags"><code>tags</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#tags(java.util.List)" class="member-name-link">tags(List)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#template()" class="member-name-link">template()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-template"><code>template</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#template(io.micronaut.email.resend.model.ResendTemplate)" class="member-name-link">template(ResendTemplate)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/template/TemplateBody.html" class="type-name-link" title="class in io.micronaut.email.template">TemplateBody&lt;T&gt;</a> - Class in <a href="io/micronaut/email/template/package-summary.html">io.micronaut.email.template</a></dt>
 <dd>
 <div class="block">Email HTML Body backed by a template.</div>
@@ -2248,6 +2647,16 @@ same body content.</div>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendRequest.html#param-text"><code>text</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#text()" class="member-name-link">text()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-text"><code>text</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#text()" class="member-name-link">text()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-text"><code>text</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#text(java.lang.String)" class="member-name-link">text(String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/BodyType.html#TEXT" class="member-name-link">TEXT</a> - Enum constant in enum class io.micronaut.email.<a href="io/micronaut/email/BodyType.html" title="enum class in io.micronaut.email">BodyType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/TrackLinks.html#TEXT" class="member-name-link">TEXT</a> - Enum constant in enum class io.micronaut.email.<a href="io/micronaut/email/TrackLinks.html" title="enum class in io.micronaut.email">TrackLinks</a></dt>
@@ -2274,9 +2683,25 @@ same body content.</div>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitSendRequest.html#param-to"><code>to</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#to()" class="member-name-link">to()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmail.html#param-to"><code>to</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#to()" class="member-name-link">to()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-to"><code>to</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#to(io.micronaut.email.Contact)" class="member-name-link">to(Contact)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/Email.Builder.html#to(java.lang.String)" class="member-name-link">to(String)</a> - Method in class io.micronaut.email.<a href="io/micronaut/email/Email.Builder.html" title="class in io.micronaut.email">Email.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#to(java.util.List)" class="member-name-link">to(List)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#topicId()" class="member-name-link">topicId()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendEmailRequest.html#param-topicId"><code>topicId</code></a> record component.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html#topicId(java.lang.String)" class="member-name-link">topicId(String)</a> - Method in class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.Builder.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest.Builder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitAddress.html#toString()" class="member-name-link">toString()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitAddress.html" title="class in io.micronaut.email.mailpit.client.model">MailpitAddress</a></dt>
 <dd>
@@ -2402,6 +2827,34 @@ same body content.</div>
 <dd>
 <div class="block">Returns a string representation of this record class.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/model/ResendAttachment.html#toString()" class="member-name-link">toString()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendAttachment.html" title="class in io.micronaut.email.resend.model">ResendAttachment</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmail.html#toString()" class="member-name-link">toString()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmail.html" title="class in io.micronaut.email.resend.model">ResendEmail</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailRequest.html#toString()" class="member-name-link">toString()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailRequest.html" title="class in io.micronaut.email.resend.model">ResendEmailRequest</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendEmailResponse.html#toString()" class="member-name-link">toString()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendEmailResponse.html" title="class in io.micronaut.email.resend.model">ResendEmailResponse</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendError.html#toString()" class="member-name-link">toString()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendError.html" title="class in io.micronaut.email.resend.model">ResendError</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTag.html#toString()" class="member-name-link">toString()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTag.html" title="class in io.micronaut.email.resend.model">ResendTag</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTemplate.html#toString()" class="member-name-link">toString()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTemplate.html" title="class in io.micronaut.email.resend.model">ResendTemplate</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitHtmlCheckResponse.html#total()" class="member-name-link">total()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitHtmlCheckResponse.html" title="class in io.micronaut.email.mailpit.client.model">MailpitHtmlCheckResponse</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitHtmlCheckResponse.html#param-total"><code>total</code></a> record component.</div>
@@ -2453,6 +2906,10 @@ same body content.</div>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitLink.html#param-url"><code>url</code></a> record component.</div>
 </dd>
+<dt><a href="io/micronaut/email/resend/ResendClient.html#USER_AGENT" class="member-name-link">USER_AGENT</a> - Static variable in interface io.micronaut.email.resend.<a href="io/micronaut/email/resend/ResendClient.html" title="interface in io.micronaut.email.resend">ResendClient</a></dt>
+<dd>
+<div class="block">Resend rejects requests without a User-Agent HTTP header.</div>
+</dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitMessage.html#username()" class="member-name-link">username()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitMessage.html" title="class in io.micronaut.email.mailpit.client.model">MailpitMessage</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./io/micronaut/email/mailpit/client/model/MailpitMessage.html#param-username"><code>username</code></a> record component.</div>
@@ -2464,6 +2921,10 @@ same body content.</div>
 </dl>
 <h2 class="title" id="I:V">V</h2>
 <dl class="index">
+<dt><a href="io/micronaut/email/resend/model/ResendTag.html#value()" class="member-name-link">value()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTag.html" title="class in io.micronaut.email.resend.model">ResendTag</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendTag.html#param-value"><code>value</code></a> record component.</div>
+</dd>
 <dt><a href="io/micronaut/email/BodyType.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class io.micronaut.email.<a href="io/micronaut/email/BodyType.html" title="enum class in io.micronaut.email">BodyType</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
@@ -2481,6 +2942,10 @@ the order they are declared.</div>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
+</dd>
+<dt><a href="io/micronaut/email/resend/model/ResendTemplate.html#variables()" class="member-name-link">variables()</a> - Method in record class io.micronaut.email.resend.model.<a href="io/micronaut/email/resend/model/ResendTemplate.html" title="class in io.micronaut.email.resend.model">ResendTemplate</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./io/micronaut/email/resend/model/ResendTemplate.html#param-variables"><code>variables</code></a> record component.</div>
 </dd>
 <dt><a href="io/micronaut/email/mailpit/client/model/MailpitAppInformation.html#version()" class="member-name-link">version()</a> - Method in record class io.micronaut.email.mailpit.client.model.<a href="io/micronaut/email/mailpit/client/model/MailpitAppInformation.html" title="class in io.micronaut.email.mailpit.client.model">MailpitAppInformation</a></dt>
 <dd>
