@@ -4,6 +4,7 @@ import io.micronaut.context.ApplicationContext;
 import io.micronaut.context.annotation.Requires;
 import io.micronaut.core.type.Argument;
 import io.micronaut.email.AsyncEmailSender;
+import io.micronaut.email.AsyncTransactionalEmailSender;
 import io.micronaut.email.Email;
 import io.micronaut.email.EmailSender;
 import io.micronaut.email.resend.docs.NewsletterService;
@@ -22,10 +23,12 @@ import io.micronaut.runtime.server.EmbeddedServer;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
 import io.micronaut.test.support.TestPropertyProvider;
 import jakarta.inject.Inject;
+import jakarta.inject.Named;
 import jakarta.inject.Singleton;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
+import org.reactivestreams.Publisher;
 import reactor.core.publisher.Mono;
 
 import java.io.IOException;
@@ -36,6 +39,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -48,6 +52,9 @@ class ResendEmailSenderTest implements TestPropertyProvider {
     private static final String SUBJECT_NOT_FOUND = "not found";
     private static final String SUBJECT_BAD_GATEWAY = "bad gateway";
     private static final String SUBJECT_EMPTY_RESPONSE = "empty response";
+    private static final String SUBJECT_NAME_ONLY = "name only";
+    private static final String SUBJECT_LONG_REASON = "long reason";
+    private static final String LONG_REASON = "x".repeat(300);
 
     private EmbeddedServer resend;
 
@@ -56,6 +63,10 @@ class ResendEmailSenderTest implements TestPropertyProvider {
 
     @Inject
     AsyncEmailSender<ResendEmailRequest.Builder, ResendEmailResponse> asyncEmailSender;
+
+    @Inject
+    @Named(ResendEmailSender.NAME)
+    AsyncTransactionalEmailSender<ResendEmailRequest.Builder, ResendEmailResponse> asyncTransactionalEmailSender;
 
     @Inject
     JsonMapper jsonMapper;
@@ -130,7 +141,7 @@ class ResendEmailSenderTest implements TestPropertyProvider {
 
         assertEquals(502, e.getStatusCode());
         assertNull(e.getError());
-        assertEquals("Resend responded with HTTP 502", e.getMessage());
+        assertEquals("Resend responded with HTTP 502: Client 'resend': Bad Gateway", e.getMessage());
     }
 
     @Test
@@ -160,13 +171,47 @@ class ResendEmailSenderTest implements TestPropertyProvider {
     private static void assertEmptyResponse(ResendEmailException e) {
         assertEquals(200, e.getStatusCode());
         assertNull(e.getError());
-        assertEquals("Resend responded with HTTP 200", e.getMessage());
+        assertEquals("Resend responded with HTTP 200: Client 'resend': Empty body", e.getMessage());
+    }
+
+    @Test
+    void resendErrorWithoutMessage() {
+        ResendEmailException e = assertThrows(ResendEmailException.class, () -> emailSender.send(email(SUBJECT_NAME_ONLY)));
+
+        assertEquals(429, e.getStatusCode());
+        assertNotNull(e.getError());
+        assertEquals("rate_limit_exceeded", e.getError().name());
+        assertEquals("Resend responded with HTTP 429 (rate_limit_exceeded)", e.getMessage());
+    }
+
+    @Test
+    void longClientMessageIsTruncated() {
+        ResendEmailException e = assertThrows(ResendEmailException.class, () -> emailSender.send(email(SUBJECT_LONG_REASON)));
+
+        assertEquals(400, e.getStatusCode());
+        assertNull(e.getError());
+        String clientMessage = "Client 'resend': " + LONG_REASON;
+        assertEquals("Resend responded with HTTP 400: " + clientMessage.substring(0, 200) + "...", e.getMessage());
+    }
+
+    /**
+     * {@link AsyncEmailSender} already turns the exception into an error signal. This tests the Resend sender directly.
+     */
+    @Test
+    void consumerErrorIsEmittedByThePublisher() {
+        IllegalStateException failure = new IllegalStateException("consumer failed");
+
+        Publisher<ResendEmailResponse> response = asyncTransactionalEmailSender.sendAsync(email("Hello").build(), request -> {
+            throw failure;
+        });
+
+        assertSame(failure, assertThrows(IllegalStateException.class, () -> Mono.from(response).block()));
     }
 
     private static void assertNotFound(ResendEmailException e) {
         assertEquals(404, e.getStatusCode());
         assertNull(e.getError());
-        assertEquals("Resend responded with HTTP 404", e.getMessage());
+        assertEquals("Resend responded with HTTP 404: Client 'resend': Not Found", e.getMessage());
     }
 
     private void assertRequest(String subject) throws IOException {
@@ -244,6 +289,14 @@ class ResendEmailSenderTest implements TestPropertyProvider {
             }
             if (body.contains('"' + SUBJECT_EMPTY_RESPONSE + '"')) {
                 return HttpResponse.ok();
+            }
+            if (body.contains('"' + SUBJECT_NAME_ONLY + '"')) {
+                return HttpResponse.status(HttpStatus.TOO_MANY_REQUESTS)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body("{\"name\":\"rate_limit_exceeded\"}");
+            }
+            if (body.contains('"' + SUBJECT_LONG_REASON + '"')) {
+                return HttpResponse.status(HttpStatus.BAD_REQUEST, LONG_REASON);
             }
             if (body.contains('"' + SUBJECT_BAD_GATEWAY + '"')) {
                 return HttpResponse.status(HttpStatus.BAD_GATEWAY)

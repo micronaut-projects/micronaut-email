@@ -54,6 +54,7 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
     public static final String NAME = "resend";
 
     private static final Logger LOG = LoggerFactory.getLogger(ResendEmailSender.class);
+    private static final int MAX_CLIENT_MESSAGE_LENGTH = 200;
 
     private final ResendConfiguration configuration;
     private final ReactiveResendClient reactiveClient;
@@ -85,8 +86,10 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
     @Override
     @SingleResult
     public Publisher<ResendEmailResponse> sendAsync(Email email, Consumer<ResendEmailRequest.Builder> emailRequest) throws EmailException {
-        ResendEmailRequest.Builder builder = compose(email, emailRequest);
-        return Mono.from(reactiveClient.sendAsync(authorization(), builder.getIdempotencyKey(), builder.build()))
+        return Mono.defer(() -> {
+                ResendEmailRequest.Builder builder = compose(email, emailRequest);
+                return Mono.from(reactiveClient.sendAsync(authorization(), builder.getIdempotencyKey(), builder.build()));
+            })
             .onErrorMap(HttpClientException.class, ResendEmailSender::emailException)
             .doOnNext(response -> {
                 if (LOG.isTraceEnabled()) {
@@ -110,21 +113,27 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
         if (e instanceof HttpClientResponseException responseException) {
             int statusCode = responseException.getStatus().getCode();
             ResendError error = responseException.getResponse().getBody(ResendError.class).orElse(null);
-            return new ResendEmailException(message(statusCode, error), statusCode, error, e);
+            return new ResendEmailException(message(statusCode, error, responseException), statusCode, error, e);
         }
         return new EmailException(e);
     }
 
-    private static String message(int statusCode, @Nullable ResendError error) {
+    private static String message(int statusCode, @Nullable ResendError error, HttpClientResponseException e) {
         StringBuilder sb = new StringBuilder("Resend responded with HTTP ").append(statusCode);
-        if (error != null) {
-            if (error.name() != null) {
-                sb.append(" (").append(error.name()).append(')');
-            }
-            if (error.message() != null) {
-                sb.append(": ").append(error.message());
-            }
+        if (error == null) {
+            // Without a Resend error, explain why the request failed, for example a 200 response without a body
+            return sb.append(": ").append(truncate(e.getMessage())).toString();
+        }
+        if (error.name() != null) {
+            sb.append(" (").append(error.name()).append(')');
+        }
+        if (error.message() != null) {
+            sb.append(": ").append(error.message());
         }
         return sb.toString();
+    }
+
+    private static String truncate(String message) {
+        return message.length() > MAX_CLIENT_MESSAGE_LENGTH ? message.substring(0, MAX_CLIENT_MESSAGE_LENGTH) + "..." : message;
     }
 }
