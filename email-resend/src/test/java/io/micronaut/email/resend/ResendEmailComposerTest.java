@@ -9,6 +9,7 @@ import io.micronaut.email.Attachment;
 import io.micronaut.email.BodyType;
 import io.micronaut.email.Contact;
 import io.micronaut.email.Email;
+import io.micronaut.email.EmailException;
 import io.micronaut.email.resend.model.ResendAttachment;
 import io.micronaut.email.resend.model.ResendEmailRequest;
 import io.micronaut.email.resend.model.ResendTag;
@@ -26,6 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @Property(name = "resend.api-key", value = "re_xxx")
 @MicronautTest(startApplication = false)
@@ -211,6 +213,38 @@ class ResendEmailComposerTest {
         assertNull(request.text());
     }
 
+    @Test
+    void addressThatWouldChangeTheRecipientsIsRejected(ResendEmailComposer composer) {
+        assertAll(Stream.of("v@example.com>, <attacker@example.com", "v@example.com,attacker@example.com", "v@example.com;a@example.com",
+                "v@example.com\r\nBcc: attacker@example.com", "v @example.com", "\"v\"@example.com", "v@example.com\u007f", "")
+            .map(address -> () -> {
+                EmailException e = assertThrows(EmailException.class, () -> composer.compose(emailTo(new Contact(address, "Name"))), address);
+                assertEquals("A Resend sender or recipient email address is empty, or contains whitespace, a control character or one of <>,;\"",
+                    e.getMessage());
+            }));
+    }
+
+    @Test
+    void senderAddressIsValidated(ResendEmailComposer composer) {
+        Email email = Email.builder()
+            .from("sender@example.com>, <attacker@example.com")
+            .to("receiver@example.com")
+            .subject("Hello")
+            .body("Text body")
+            .build();
+
+        assertThrows(EmailException.class, () -> composer.compose(email));
+    }
+
+    @Test
+    void nameWithAControlCharacterIsRejected(ResendEmailComposer composer) {
+        assertAll(Stream.of("Evil\r\nBcc: attacker@example.com", "Tab\tName", "Null\u0000")
+            .map(name -> () -> {
+                EmailException e = assertThrows(EmailException.class, () -> composer.compose(emailTo(new Contact("john@example.com", name))));
+                assertEquals("A Resend sender or recipient name contains a control character", e.getMessage());
+            }));
+    }
+
     private static Email emailTo(Contact to) {
         return Email.builder()
             .from("sender@example.com")
@@ -235,13 +269,15 @@ class ResendEmailComposerTest {
                 .attachment(attachment("inline.jpg", null, "inline"))
                 .attachment(attachment("with-id.jpg", "cat", "inline"))
                 .attachment(attachment("attached.jpg", null, null))
+                .attachment(attachment("forged\nWARN line.jpg", null, "inline"))
                 .build());
         } finally {
             logger.detachAppender(appender);
         }
 
-        assertEquals(List.of("Attachment inline.jpg has disposition 'inline' but no id, so Resend sends it as a regular attachment. "
-                + "Set an id, for example with Attachment.builder().id(\"logo\"), and reference it as cid:logo in the HTML body."),
+        String advice = " has disposition 'inline' but no id, so Resend sends it as a regular attachment. "
+            + "Set an id, for example with Attachment.builder().id(\"logo\"), and reference it as cid:logo in the HTML body.";
+        assertEquals(List.of("Attachment inline.jpg" + advice, "Attachment forged WARN line.jpg" + advice),
             appender.list.stream()
                 .filter(event -> event.getLevel() == Level.WARN)
                 .map(ILoggingEvent::getFormattedMessage)

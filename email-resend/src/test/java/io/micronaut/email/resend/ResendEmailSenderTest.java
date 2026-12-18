@@ -8,6 +8,7 @@ import io.micronaut.email.AsyncTransactionalEmailSender;
 import io.micronaut.email.Attachment;
 import io.micronaut.email.Contact;
 import io.micronaut.email.Email;
+import io.micronaut.email.EmailException;
 import io.micronaut.email.EmailSender;
 import io.micronaut.email.resend.docs.NewsletterService;
 import io.micronaut.email.resend.docs.WelcomeService;
@@ -43,7 +44,9 @@ import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -64,6 +67,9 @@ class ResendEmailSenderTest implements TestPropertyProvider {
     private static final String SUBJECT_NAME_ONLY = "name only";
     private static final String SUBJECT_LONG_REASON = "long reason";
     private static final String LONG_REASON = "x".repeat(300);
+    private static final String SUBJECT_FORGED_ERROR = "forged error";
+    private static final String FORGED_MESSAGE = "Invalid\nERROR forged log line " + "x".repeat(5000);
+    private static final String SUBJECT_NO_ID = "no id";
 
     private EmbeddedServer resend;
 
@@ -173,6 +179,54 @@ class ResendEmailSenderTest implements TestPropertyProvider {
     }
 
     @Test
+    void invalidIdempotencyKeyIsRejectedBeforeSending() {
+        assertAll(Stream.of("", "with space", "k\u00e9\u4e2d", "a\r\nX-Forged: 1", "k".repeat(257))
+            .map(key -> () -> {
+                EmailException e = assertThrows(EmailException.class,
+                    () -> emailSender.send(email("Hello"), request -> request.idempotencyKey(key)), key);
+                assertEquals("A Resend idempotency key must have 1 to 256 printable ASCII characters, without spaces", e.getMessage());
+                assertNull(mock().body);
+            }));
+    }
+
+    @Test
+    void invalidIdempotencyKeyIsEmittedAsAnError() {
+        Mono<ResendEmailResponse> response = Mono.from(asyncTransactionalEmailSender.sendAsync(email("Hello").build(),
+            request -> request.idempotencyKey("with space")));
+
+        assertThrows(EmailException.class, response::block);
+        assertNull(mock().body);
+    }
+
+    @Test
+    void longestIdempotencyKeyIsSent() {
+        String key = "!~" + "k".repeat(254);
+
+        emailSender.send(email("Hello"), request -> request.idempotencyKey(key));
+
+        assertEquals(key, mock().idempotencyKey);
+    }
+
+    @Test
+    void resendErrorIsSanitizedInTheMessage() {
+        ResendEmailException e = assertThrows(ResendEmailException.class, () -> emailSender.send(email(SUBJECT_FORGED_ERROR)));
+
+        String expectedMessage = FORGED_MESSAGE.substring(0, 200).replace('\n', ' ') + "...";
+        assertEquals("Resend responded with HTTP 422 (validation error): " + expectedMessage, e.getMessage());
+        assertNotNull(e.getError());
+        assertEquals(FORGED_MESSAGE, e.getError().message());
+    }
+
+    @Test
+    void responseWithoutIdIsThrownAsEmailException() {
+        EmailException e = assertThrows(EmailException.class, () -> emailSender.send(email(SUBJECT_NO_ID)));
+
+        assertEquals(EmailException.class, e.getClass());
+        assertEquals("Resend responded without an email ID (check that micronaut.http.services.resend.url points to the Resend API)",
+            e.getMessage());
+    }
+
+    @Test
     void consumerErrorIsThrownBySend() {
         IllegalStateException failure = new IllegalStateException("consumer failed");
 
@@ -184,10 +238,10 @@ class ResendEmailSenderTest implements TestPropertyProvider {
 
     @Test
     void consumerCustomizesTheRequest(NewsletterService newsletterService) throws IOException {
-        assertEquals(EMAIL_ID, newsletterService.sendNewsletter("receiver@example.com", "42", Instant.parse("2026-10-01T10:00:00Z")));
+        assertEquals(EMAIL_ID, newsletterService.sendNewsletter(7, "receiver@example.com", "42", Instant.parse("2026-10-01T10:00:00Z")));
 
         ResendMock mock = mock();
-        assertEquals("newsletter-42-receiver@example.com", mock.idempotencyKey);
+        assertEquals("newsletter-42/7", mock.idempotencyKey);
         Map<String, Object> json = json(mock);
         assertEquals("Newsletter 42", json.get("subject"));
         assertEquals(List.of(Map.of("name", "category", "value", "newsletter")), json.get("tags"));
@@ -396,6 +450,12 @@ class ResendEmailSenderTest implements TestPropertyProvider {
                     .contentType(MediaType.APPLICATION_JSON)
                     .body("{\"name\":\"rate_limit_exceeded\"}");
                 case SUBJECT_LONG_REASON -> HttpResponse.status(HttpStatus.BAD_REQUEST, LONG_REASON);
+                case SUBJECT_FORGED_ERROR -> HttpResponse.unprocessableEntity()
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(Map.of("statusCode", 422, "name", "validation\nerror", "message", FORGED_MESSAGE));
+                case SUBJECT_NO_ID -> HttpResponse.ok()
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body("{\"statusCode\":200}");
                 case SUBJECT_BAD_GATEWAY -> HttpResponse.status(HttpStatus.BAD_GATEWAY)
                     .contentType(MediaType.TEXT_HTML)
                     .body("<html><body>Bad Gateway</body></html>");

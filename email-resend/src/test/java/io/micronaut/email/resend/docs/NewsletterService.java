@@ -18,7 +18,7 @@ public class NewsletterService {
         this.emailSender = emailSender;
     }
 
-    public String sendNewsletter(String recipient, String issue, Instant publishedAt) {
+    public String sendNewsletter(long subscriberId, String recipient, String issue, Instant publishedAt) {
         Email.Builder email = Email.builder()
             .from("newsletter@example.com")
             .to(recipient)
@@ -29,7 +29,7 @@ public class NewsletterService {
             .tag("category", "newsletter")
             .header("List-Unsubscribe", "<mailto:unsubscribe@example.com>")
             .scheduledAt(publishedAt) // <1>
-            .idempotencyKey("newsletter-" + issue + "-" + recipient)); // <2>
+            .idempotencyKey("newsletter-" + issue + "/" + subscriberId)); // <2>
         return response.id();
     }
 }

@@ -45,6 +45,8 @@ class ResendEmailComposer implements EmailComposer<ResendEmailRequest.Builder> {
     private static final Logger LOG = LoggerFactory.getLogger(ResendEmailComposer.class);
     private static final String RFC_5322_SPECIALS = "()<>[]:;@\\,.\"";
     private static final String INLINE = "inline";
+    private static final String ADDRESS_FORBIDDEN = "<>,;\"";
+    private static final char DELETE = 0x7f;
 
     @Override
     public ResendEmailRequest.Builder compose(Email email) throws EmailException {
@@ -75,9 +77,24 @@ class ResendEmailComposer implements EmailComposer<ResendEmailRequest.Builder> {
             .toList();
     }
 
+    /**
+     * Resend takes a sender or recipient as a single string, so the composer rejects what would change its meaning,
+     * such as a second address after a comma, whether or not Micronaut Validation checks the {@link Contact}.
+     * The exception messages do not echo the rejected value.
+     */
     private static String address(Contact contact) {
+        String email = contact.getEmail();
+        if (email.isEmpty() || email.chars().anyMatch(c -> c <= ' ' || c == DELETE || ADDRESS_FORBIDDEN.indexOf(c) >= 0)) {
+            throw new EmailException("A Resend sender or recipient email address is empty, or contains whitespace, a control character or one of " + ADDRESS_FORBIDDEN);
+        }
         String name = contact.getName();
-        return StringUtils.isNotEmpty(name) ? displayName(name) + " <" + contact.getEmail() + ">" : contact.getEmail();
+        if (StringUtils.isEmpty(name)) {
+            return email;
+        }
+        if (name.chars().anyMatch(Character::isISOControl)) {
+            throw new EmailException("A Resend sender or recipient name contains a control character");
+        }
+        return displayName(name) + " <" + email + ">";
     }
 
     /**
@@ -97,7 +114,7 @@ class ResendEmailComposer implements EmailComposer<ResendEmailRequest.Builder> {
         if (attachment.getId() == null && INLINE.equals(attachment.getDisposition())) {
             LOG.warn("Attachment {} has disposition 'inline' but no id, so Resend sends it as a regular attachment. "
                 + "Set an id, for example with Attachment.builder().id(\"logo\"), and reference it as cid:logo in the HTML body.",
-                attachment.getFilename());
+                ResendStrings.sanitize(attachment.getFilename()));
         }
         return new ResendAttachment(
             Base64.getEncoder().encodeToString(attachment.getContent()),

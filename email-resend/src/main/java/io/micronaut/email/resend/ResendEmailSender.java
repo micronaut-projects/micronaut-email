@@ -18,6 +18,7 @@ package io.micronaut.email.resend;
 import io.micronaut.context.annotation.Requires;
 import io.micronaut.core.annotation.Internal;
 import io.micronaut.core.async.annotation.SingleResult;
+import io.micronaut.core.util.StringUtils;
 import io.micronaut.email.AsyncTransactionalEmailSender;
 import io.micronaut.email.Email;
 import io.micronaut.email.EmailException;
@@ -55,7 +56,9 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
     public static final String NAME = "resend";
 
     private static final Logger LOG = LoggerFactory.getLogger(ResendEmailSender.class);
-    private static final int MAX_CLIENT_MESSAGE_LENGTH = 200;
+    private static final int MAX_IDEMPOTENCY_KEY_LENGTH = 256;
+    private static final String INVALID_IDEMPOTENCY_KEY = "A Resend idempotency key must have 1 to 256 printable ASCII characters, without spaces";
+    private static final String MISSING_ID = "Resend responded without an email ID (check that micronaut.http.services.resend.url points to the Resend API)";
     private static final String NOT_FOUND_HINT = " (check that micronaut.http.services.resend.url points to the Resend API)";
 
     private final ResendConfiguration configuration;
@@ -90,14 +93,34 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
     public Publisher<ResendEmailResponse> sendAsync(Email email, Consumer<ResendEmailRequest.Builder> emailRequest) throws EmailException {
         return Mono.defer(() -> {
                 ResendEmailRequest.Builder builder = compose(email, emailRequest);
-                return Mono.from(reactiveClient.sendAsync(authorization(), builder.getIdempotencyKey(), builder.build()));
+                String idempotencyKey = validIdempotencyKey(builder.getIdempotencyKey());
+                return Mono.from(reactiveClient.sendAsync(authorization(), idempotencyKey, builder.build()));
             })
             .onErrorMap(HttpClientException.class, ResendEmailSender::emailException)
-            .doOnNext(response -> {
+            .handle((response, sink) -> {
+                // Another server than Resend, for example a proxy, may respond with a success status and another JSON body
+                if (StringUtils.isEmpty(response.id())) {
+                    sink.error(new EmailException(MISSING_ID));
+                    return;
+                }
                 if (LOG.isTraceEnabled()) {
                     LOG.trace("Email ID: {}", response.id());
                 }
+                sink.next(response);
             });
+    }
+
+    /**
+     * Resend accepts idempotency keys of up to 256 characters. The key travels as an HTTP header, which cannot carry
+     * other characters than printable ASCII without loss.
+     */
+    private static @Nullable String validIdempotencyKey(@Nullable String idempotencyKey) {
+        if (idempotencyKey != null && (idempotencyKey.isEmpty()
+            || idempotencyKey.length() > MAX_IDEMPOTENCY_KEY_LENGTH
+            || idempotencyKey.chars().anyMatch(c -> c < '!' || c > '~'))) {
+            throw new EmailException(INVALID_IDEMPOTENCY_KEY);
+        }
+        return idempotencyKey;
     }
 
     private ResendEmailRequest.Builder compose(Email email, Consumer<ResendEmailRequest.Builder> emailRequest) {
@@ -124,22 +147,19 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
         StringBuilder sb = new StringBuilder("Resend responded with HTTP ").append(statusCode);
         if (error == null) {
             // Without a Resend error, explain why the request failed, for example a 200 response without a body
-            sb.append(": ").append(truncate(e.getMessage()));
+            sb.append(": ").append(ResendStrings.sanitize(e.getMessage()));
             if (statusCode == HttpStatus.NOT_FOUND.getCode()) {
                 sb.append(NOT_FOUND_HINT);
             }
             return sb.toString();
         }
         if (error.name() != null) {
-            sb.append(" (").append(error.name()).append(')');
+            sb.append(" (").append(ResendStrings.sanitize(error.name())).append(')');
         }
         if (error.message() != null) {
-            sb.append(": ").append(error.message());
+            sb.append(": ").append(ResendStrings.sanitize(error.message()));
         }
         return sb.toString();
     }
 
-    private static String truncate(String message) {
-        return message.length() > MAX_CLIENT_MESSAGE_LENGTH ? message.substring(0, MAX_CLIENT_MESSAGE_LENGTH) + "..." : message;
-    }
 }
