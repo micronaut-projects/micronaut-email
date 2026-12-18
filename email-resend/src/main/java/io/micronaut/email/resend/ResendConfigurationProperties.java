@@ -17,6 +17,7 @@ package io.micronaut.email.resend;
 
 import io.micronaut.context.annotation.ConfigurationProperties;
 import io.micronaut.context.annotation.Requires;
+import io.micronaut.context.exceptions.ConfigurationException;
 import io.micronaut.core.annotation.Internal;
 import jakarta.validation.constraints.NotBlank;
 
@@ -32,6 +33,9 @@ public class ResendConfigurationProperties implements ResendConfiguration {
      */
     @SuppressWarnings("WeakerAccess")
     public static final boolean DEFAULT_ENABLED = true;
+
+    private static final String INVALID_API_KEY = PREFIX + ".api-key must be a Resend API key: printable ASCII characters, "
+        + "without spaces or line breaks";
 
     private boolean enabled = DEFAULT_ENABLED;
 
@@ -64,6 +68,10 @@ public class ResendConfigurationProperties implements ResendConfiguration {
      * @param apiKey Resend API key.
      */
     public void setApiKey(String apiKey) {
+        // Without Micronaut Validation, @NotBlank does nothing. A key read from a secret file often ends with a line break.
+        if (apiKey == null || apiKey.isEmpty() || apiKey.chars().anyMatch(c -> c < '!' || c > '~')) {
+            throw new ConfigurationException(INVALID_API_KEY);
+        }
         this.apiKey = apiKey;
     }
 }

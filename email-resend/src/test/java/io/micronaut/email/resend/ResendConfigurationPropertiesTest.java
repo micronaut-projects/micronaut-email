@@ -1,12 +1,16 @@
 package io.micronaut.email.resend;
 
 import io.micronaut.context.ApplicationContext;
+import io.micronaut.context.exceptions.ConfigurationException;
 import io.micronaut.context.exceptions.BeanInstantiationException;
 import io.micronaut.email.EmailSender;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -73,5 +77,35 @@ class ResendConfigurationPropertiesTest {
                 () -> ctx.getBean(ResendConfiguration.class));
             assertTrue(e.getMessage().contains("apiKey"), e.getMessage());
         }
+    }
+
+    /**
+     * The setter rejects invalid keys without Micronaut Validation, and does not echo the key in the message.
+     */
+    @Test
+    void setterRejectsInvalidApiKeys() {
+        ResendConfigurationProperties properties = new ResendConfigurationProperties();
+
+        assertAll(Stream.of("", " ", "re_xxx\n", "re_xxx ", "re_x\u00e9")
+            .map(apiKey -> () -> {
+                ConfigurationException e = assertThrows(ConfigurationException.class, () -> properties.setApiKey(apiKey));
+                assertEquals("resend.api-key must be a Resend API key: printable ASCII characters, without spaces or line breaks",
+                    e.getMessage());
+            }));
+    }
+
+    @Test
+    void apiKeyWithATrailingLineBreakFailsWhenTheBeanIsCreated() {
+        try (ApplicationContext ctx = ApplicationContext.run(Map.of("resend.api-key", "re_secret\n"))) {
+            BeanInstantiationException e = assertThrows(BeanInstantiationException.class,
+                () -> ctx.getBean(ResendConfiguration.class));
+
+            assertTrue(causes(e).anyMatch(ConfigurationException.class::isInstance));
+            assertFalse(causes(e).anyMatch(cause -> String.valueOf(cause.getMessage()).contains("re_secret")));
+        }
+    }
+
+    private static Stream<Throwable> causes(Throwable e) {
+        return Stream.iterate(e, Objects::nonNull, Throwable::getCause);
     }
 }
