@@ -8,6 +8,8 @@ import jakarta.validation.Validator;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.time.Instant;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -33,12 +35,53 @@ class ResendEmailRequestTest {
             .subject("Hello")
             .text("Text body")
             .cc(List.of())
+            .idempotencyKey("not-serialized")
             .build();
 
         assertEquals(
             "{\"from\":\"sender@example.com\",\"to\":[\"receiver@example.com\"],\"subject\":\"Hello\",\"text\":\"Text body\"}",
             jsonMapper.writeValueAsString(request)
         );
+    }
+
+    @Test
+    void requestUsesResendPropertyNames(JsonMapper jsonMapper) throws IOException {
+        ResendEmailRequest request = ResendEmailRequest.builder()
+            .from("Sender <sender@example.com>")
+            .to(List.of("receiver@example.com"))
+            .subject("Hello")
+            .cc(List.of("cc@example.com"))
+            .bcc(List.of("bcc@example.com"))
+            .replyTo(List.of("support@example.com"))
+            .html("<strong>HTML body</strong>")
+            .text("Text body")
+            .header("X-Entity-Ref-ID", "123")
+            .attachment(new ResendAttachment("Y29udGVudA==", "note.txt", null, "text/plain", "note"))
+            .attachment(new ResendAttachment(null, "remote.pdf", "https://example.com/remote.pdf", null, null))
+            .tag("category", "welcome")
+            .scheduledAt(Instant.parse("2026-10-01T10:15:30Z"))
+            .topicId("topic")
+            .build();
+
+        Map<String, Object> expected = new LinkedHashMap<>();
+        expected.put("from", "Sender <sender@example.com>");
+        expected.put("to", List.of("receiver@example.com"));
+        expected.put("subject", "Hello");
+        expected.put("cc", List.of("cc@example.com"));
+        expected.put("bcc", List.of("bcc@example.com"));
+        expected.put("reply_to", List.of("support@example.com"));
+        expected.put("html", "<strong>HTML body</strong>");
+        expected.put("text", "Text body");
+        expected.put("headers", Map.of("X-Entity-Ref-ID", "123"));
+        expected.put("attachments", List.of(
+            Map.of("content", "Y29udGVudA==", "filename", "note.txt", "content_type", "text/plain", "content_id", "note"),
+            Map.of("filename", "remote.pdf", "path", "https://example.com/remote.pdf")
+        ));
+        expected.put("tags", List.of(Map.of("name", "category", "value", "welcome")));
+        expected.put("scheduled_at", "2026-10-01T10:15:30Z");
+        expected.put("topic_id", "topic");
+
+        assertEquals(expected, ModelTestUtils.toMap(jsonMapper, request));
     }
 
     @Test

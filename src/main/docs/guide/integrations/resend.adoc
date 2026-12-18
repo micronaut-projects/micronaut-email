@@ -4,6 +4,8 @@ dependency:micronaut-email-resend[groupId="io.micronaut.email"]
 
 The integration calls the https://resend.com/docs/api-reference/emails/send-email[Resend API] with the Micronaut HTTP Client. You also need a Micronaut HTTP Client implementation dependency on your classpath (either the https://docs.micronaut.io/latest/guide/#nettyHttpClient[Micronaut HTTP Client based on Netty] or the https://docs.micronaut.io/latest/guide/#jdkHttpClient[Micronaut HTTP Client based on the built-in JDK HTTP Client]) and a JSON serialization implementation such as https://micronaut-projects.github.io/micronaut-serialization/latest/guide/[Micronaut Serialization].
 
+NOTE: Resend offers an official https://github.com/resend/resend-java[Resend Java SDK]. This module does not use it because the SDK brings its own HTTP client, https://square.github.io/okhttp/[OkHttp], and JSON library, https://github.com/FasterXML/jackson[Jackson]. Instead, the Micronaut Resend integration calls the Resend API with the Micronaut HTTP Client and the Micronaut JSON infrastructure. Thus, you can use either the Netty-based or the JDK-based Micronaut HTTP Client, and either https://micronaut-projects.github.io/micronaut-serialization/latest/guide/[Micronaut Serialization] or https://docs.micronaut.io/latest/guide/#jackson[Micronaut Jackson Databind], and your application does not depend on additional HTTP or JSON libraries.
+
 You need to supply your Resend _API key_ via configuration:
 
 include::{includedir}configurationProperties/io.micronaut.email.resend.ResendConfigurationProperties.adoc[]

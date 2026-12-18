@@ -3,6 +3,7 @@ package io.micronaut.email.resend;
 import io.micronaut.context.ApplicationContext;
 import io.micronaut.context.exceptions.BeanInstantiationException;
 import io.micronaut.core.beans.BeanIntrospection;
+import io.micronaut.email.EmailSender;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
@@ -62,6 +63,15 @@ class ResendConfigurationPropertiesTest {
             assertInstanceOf(ResendConfigurationProperties.class, configuration);
             assertTrue(configuration.isEnabled());
             assertEquals("re_xxx", configuration.getApiKey());
+        }
+    }
+
+    @Test
+    void integrationRequiresAnApiKey() {
+        try (ApplicationContext ctx = ApplicationContext.run()) {
+            assertFalse(ctx.containsBean(ResendConfiguration.class));
+            assertFalse(ctx.containsBean(ResendEmailSender.class));
+            assertFalse(ctx.containsBean(EmailSender.class));
         }
     }
 
