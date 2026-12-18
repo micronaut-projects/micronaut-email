@@ -56,6 +56,15 @@ class ResendDefaultUrlTest {
         }
     }
 
+    @Test
+    void httpServiceUrlsReplaceTheDefaultUrl() {
+        try (ApplicationContext ctx = ApplicationContext.run(Map.of(
+            "resend.api-key", "re_xxx",
+            "micronaut.http.services.resend.urls", "http://localhost:8025,http://localhost:8026"))) {
+            assertEquals(List.of(URI.create("http://localhost:8025"), URI.create("http://localhost:8026")), resendUris(ctx));
+        }
+    }
+
     private static List<URI> resendUris(ApplicationContext ctx) {
         return ctx.getBeansOfType(ServiceInstanceList.class)
             .stream()
