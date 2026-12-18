@@ -7,7 +7,7 @@ dependencies {
     api(projects.micronautEmail)
     api(mnSerde.micronaut.serde.api)
     api(mn.jackson.annotations)
-    implementation(mn.micronaut.http.client.core)
+    api(mn.micronaut.http.client.core)
     implementation(mnReactor.micronaut.reactor)
 
     testAnnotationProcessor(mn.micronaut.inject.java)
