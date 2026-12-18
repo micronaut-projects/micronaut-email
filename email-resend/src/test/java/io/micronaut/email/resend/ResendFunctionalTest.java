@@ -193,7 +193,7 @@ class ResendFunctionalTest implements TestPropertyProvider {
             if (error.map(ResendError::name).filter(RESTRICTED_API_KEY::equals).isPresent()) {
                 throw new RestrictedApiKeyException(error.get().message());
             }
-            return fail("Cannot retrieve the email " + id + " to check delivery. HTTP status: " + e.getStatus().getCode()
+            return fail("Cannot retrieve the email " + id + " to check delivery. HTTP status: " + e.code()
                 + ", Resend error: " + error.map(ResendError::toString).orElse(e.getMessage()), e);
         }
         String lastEvent = email == null ? null : email.lastEvent();

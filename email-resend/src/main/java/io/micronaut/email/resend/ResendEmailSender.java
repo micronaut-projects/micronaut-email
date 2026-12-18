@@ -145,7 +145,7 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
 
     private static EmailException emailException(HttpClientException e) {
         if (e instanceof HttpClientResponseException responseException) {
-            int statusCode = responseException.getStatus().getCode();
+            int statusCode = responseException.code();
             ResendError error = responseException.getResponse().getBody(ResendError.class).orElse(null);
             return new ResendEmailException(message(statusCode, error, responseException), statusCode, error, e);
         }
