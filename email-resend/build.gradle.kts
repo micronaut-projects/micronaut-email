@@ -15,6 +15,7 @@ dependencies {
     testAnnotationProcessor(mnValidation.micronaut.validation.processor)
     testImplementation(mn.micronaut.http.client)
     testImplementation(mn.micronaut.http.server.netty)
+    testImplementation(mnLogging.logback.classic)
     testImplementation(mnSerde.micronaut.serde.jackson)
     testImplementation(mnValidation.micronaut.validation)
     testImplementation(projects.testSuiteUtils)

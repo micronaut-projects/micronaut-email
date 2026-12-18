@@ -29,6 +29,8 @@ import io.micronaut.email.resend.model.ResendAttachment;
 import io.micronaut.email.resend.model.ResendEmailRequest;
 import jakarta.inject.Singleton;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Base64;
 import java.util.Collection;
@@ -40,6 +42,9 @@ import java.util.List;
 @Singleton
 @Internal
 class ResendEmailComposer implements EmailComposer<ResendEmailRequest.Builder> {
+    private static final Logger LOG = LoggerFactory.getLogger(ResendEmailComposer.class);
+    private static final String RFC_5322_SPECIALS = "()<>[]:;@\\,.\"";
+    private static final String INLINE = "inline";
 
     @Override
     public ResendEmailRequest.Builder compose(Email email) throws EmailException {
@@ -71,10 +76,27 @@ class ResendEmailComposer implements EmailComposer<ResendEmailRequest.Builder> {
     }
 
     private static String address(Contact contact) {
-        return StringUtils.isNotEmpty(contact.getName()) ? contact.getNameAddress() : contact.getEmail();
+        String name = contact.getName();
+        return StringUtils.isNotEmpty(name) ? displayName(name) + " <" + contact.getEmail() + ">" : contact.getEmail();
+    }
+
+    /**
+     * Resend takes a sender or recipient as a single string, so a display name with RFC 5322 special characters, such
+     * as the comma of {@code Doe, John}, must be a quoted string. Otherwise, it splits the address or makes it invalid.
+     *
+     * @see <a href="https://www.rfc-editor.org/rfc/rfc5322#section-3.2.3">RFC 5322 atoms and specials</a>
+     */
+    private static String displayName(String name) {
+        if (name.chars().noneMatch(c -> RFC_5322_SPECIALS.indexOf(c) >= 0)) {
+            return name;
+        }
+        return '"' + name.replace("\\", "\\\\").replace("\"", "\\\"") + '"';
     }
 
     private static ResendAttachment attachment(Attachment attachment) {
+        if (attachment.getId() == null && INLINE.equals(attachment.getDisposition())) {
+            LOG.warn("Resend requires an attachment ID, sent as content_id, to inline the attachment {}", attachment.getFilename());
+        }
         return new ResendAttachment(
             Base64.getEncoder().encodeToString(attachment.getContent()),
             attachment.getFilename(),

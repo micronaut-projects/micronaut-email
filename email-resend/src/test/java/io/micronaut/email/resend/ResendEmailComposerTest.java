@@ -1,5 +1,9 @@
 package io.micronaut.email.resend;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
 import io.micronaut.context.annotation.Property;
 import io.micronaut.email.Attachment;
 import io.micronaut.email.Contact;
@@ -9,6 +13,7 @@ import io.micronaut.email.resend.model.ResendEmailRequest;
 import io.micronaut.email.resend.model.ResendTag;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
 import org.junit.jupiter.api.Test;
+import org.slf4j.LoggerFactory;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
@@ -121,5 +126,67 @@ class ResendEmailComposerTest {
         assertEquals("topic", request.topicId());
         assertEquals(List.of("cc@example.com"), request.cc());
         assertEquals(List.of("receiver@example.com"), request.to());
+    }
+
+    @Test
+    void displayNamesWithSpecialCharactersAreQuoted(ResendEmailComposer composer) {
+        Email email = Email.builder()
+            .from(new Contact("sender@example.com", "Acme, Inc."))
+            .to(new Contact("john@example.com", "Doe, John"))
+            .to(new Contact("quote@example.com", "Say \"Hi\""))
+            .to(new Contact("backslash@example.com", "Back\\slash (IT)"))
+            .to(new Contact("jane@example.com", "Jane O'Neil-Smith"))
+            .to(new Contact("jose@example.com", "José Núñez"))
+            .subject("Hello")
+            .body("Text body")
+            .build();
+
+        ResendEmailRequest request = composer.compose(email).build();
+
+        assertEquals("\"Acme, Inc.\" <sender@example.com>", request.from());
+        assertEquals(List.of(
+            "\"Doe, John\" <john@example.com>",
+            "\"Say \\\"Hi\\\"\" <quote@example.com>",
+            "\"Back\\\\slash (IT)\" <backslash@example.com>",
+            "Jane O'Neil-Smith <jane@example.com>",
+            "José Núñez <jose@example.com>"
+        ), request.to());
+    }
+
+    @Test
+    void inlineAttachmentWithoutIdLogsAWarning(ResendEmailComposer composer) {
+        Logger logger = (Logger) LoggerFactory.getLogger(ResendEmailComposer.class);
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        try {
+            composer.compose(Email.builder()
+                .from("sender@example.com")
+                .to("receiver@example.com")
+                .subject("Hello")
+                .body("Text body")
+                .attachment(attachment("inline.jpg", null, "inline"))
+                .attachment(attachment("with-id.jpg", "cat", "inline"))
+                .attachment(attachment("attached.jpg", null, null))
+                .build());
+        } finally {
+            logger.detachAppender(appender);
+        }
+
+        assertEquals(List.of("Resend requires an attachment ID, sent as content_id, to inline the attachment inline.jpg"),
+            appender.list.stream()
+                .filter(event -> event.getLevel() == Level.WARN)
+                .map(ILoggingEvent::getFormattedMessage)
+                .toList());
+    }
+
+    private static Attachment attachment(String filename, String id, String disposition) {
+        return Attachment.builder()
+            .filename(filename)
+            .contentType("image/jpeg")
+            .content(CONTENT)
+            .id(id)
+            .disposition(disposition)
+            .build();
     }
 }
