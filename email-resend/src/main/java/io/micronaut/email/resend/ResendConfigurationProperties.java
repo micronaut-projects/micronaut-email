@@ -26,7 +26,7 @@ import jakarta.validation.constraints.NotBlank;
 @Requires(property = ResendConfiguration.PREFIX + ".api-key")
 @ConfigurationProperties(ResendConfiguration.PREFIX)
 @Internal
-class ResendConfigurationProperties implements ResendConfiguration {
+public class ResendConfigurationProperties implements ResendConfiguration {
     /**
      * The default enable value.
      */
