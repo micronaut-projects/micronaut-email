@@ -38,7 +38,8 @@ import java.util.Map;
  * @param bcc Bcc recipients.
  * @param replyTo Reply-To addresses.
  * @param html HTML body.
- * @param text Text body.
+ * @param text Text body. When it is not set, Resend generates a plain text version from the HTML body. Set it to an empty
+ *             string to opt out; an empty string is sent, unlike the other fields, which are omitted when empty.
  * @param headers Custom email headers. Resend adds them to the email as they are, so do not pass untrusted input.
  * @param attachments Attachments.
  * @param tags Tags.
@@ -57,7 +58,7 @@ public record ResendEmailRequest(
     @JsonProperty("bcc") @Nullable List<String> bcc,
     @JsonProperty("reply_to") @Nullable List<String> replyTo,
     @JsonProperty("html") @Nullable String html,
-    @JsonProperty("text") @Nullable String text,
+    @JsonProperty("text") @JsonInclude(JsonInclude.Include.NON_NULL) @Nullable String text,
     @JsonProperty("headers") @Nullable Map<String, String> headers,
     @JsonProperty("attachments") @Nullable List<@Valid ResendAttachment> attachments,
     @JsonProperty("tags") @Nullable List<@Valid ResendTag> tags,
@@ -211,7 +212,8 @@ public record ResendEmailRequest(
 
         /**
          *
-         * @param text Text body.
+         * @param text Text body. When it is not set, Resend generates a plain text version from the HTML body.
+         *             Pass an empty string to opt out.
          * @return The builder
          */
         public Builder text(@Nullable String text) {

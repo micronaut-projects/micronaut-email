@@ -45,6 +45,37 @@ class ResendEmailRequestTest {
     }
 
     @Test
+    void emptyTextIsSentToOptOutOfGeneratedPlainText(JsonMapper jsonMapper) throws IOException {
+        ResendEmailRequest request = ResendEmailRequest.builder()
+            .from("sender@example.com")
+            .addTo("receiver@example.com")
+            .subject("Hello")
+            .html("<p>Hello</p>")
+            .text("")
+            .build();
+
+        assertEquals(
+            "{\"from\":\"sender@example.com\",\"to\":[\"receiver@example.com\"],\"subject\":\"Hello\",\"html\":\"<p>Hello</p>\",\"text\":\"\"}",
+            jsonMapper.writeValueAsString(request)
+        );
+    }
+
+    @Test
+    void unsetTextIsOmitted(JsonMapper jsonMapper) throws IOException {
+        ResendEmailRequest request = ResendEmailRequest.builder()
+            .from("sender@example.com")
+            .addTo("receiver@example.com")
+            .subject("Hello")
+            .html("<p>Hello</p>")
+            .build();
+
+        assertEquals(
+            "{\"from\":\"sender@example.com\",\"to\":[\"receiver@example.com\"],\"subject\":\"Hello\",\"html\":\"<p>Hello</p>\"}",
+            jsonMapper.writeValueAsString(request)
+        );
+    }
+
+    @Test
     void requestUsesResendPropertyNames(JsonMapper jsonMapper) throws IOException {
         ResendEmailRequest request = ResendEmailRequest.builder()
             .from("Sender <sender@example.com>")
