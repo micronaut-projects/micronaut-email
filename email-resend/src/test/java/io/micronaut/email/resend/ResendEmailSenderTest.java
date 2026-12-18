@@ -70,6 +70,8 @@ class ResendEmailSenderTest implements TestPropertyProvider {
     private static final String SUBJECT_FORGED_ERROR = "forged error";
     private static final String FORGED_MESSAGE = "Invalid\nERROR forged log line " + "x".repeat(5000);
     private static final String SUBJECT_NO_ID = "no id";
+    private static final String SUBJECT_NONSTANDARD_STATUS = "nonstandard status";
+    private static final int NONSTANDARD_STATUS = 599;
 
     private EmbeddedServer resend;
 
@@ -288,6 +290,24 @@ class ResendEmailSenderTest implements TestPropertyProvider {
     }
 
     @Test
+    void nonstandardStatusIsThrownAsResendEmailException() {
+        assertNonstandardStatus(assertThrows(ResendEmailException.class, () -> emailSender.send(email(SUBJECT_NONSTANDARD_STATUS))));
+    }
+
+    @Test
+    void nonstandardStatusIsEmittedAsResendEmailException() {
+        Mono<ResendEmailResponse> response = Mono.from(asyncEmailSender.sendAsync(email(SUBJECT_NONSTANDARD_STATUS)));
+
+        assertNonstandardStatus(assertThrows(ResendEmailException.class, response::block));
+    }
+
+    private static void assertNonstandardStatus(ResendEmailException e) {
+        assertEquals(NONSTANDARD_STATUS, e.getStatusCode());
+        assertNull(e.getError());
+        assertTrue(e.getMessage().startsWith("Resend responded with HTTP " + NONSTANDARD_STATUS), e.getMessage());
+    }
+
+    @Test
     void notFoundIsThrownAsResendEmailException() {
         assertNotFound(assertThrows(ResendEmailException.class, () -> emailSender.send(email(SUBJECT_NOT_FOUND))));
     }
@@ -456,6 +476,7 @@ class ResendEmailSenderTest implements TestPropertyProvider {
                 case SUBJECT_NO_ID -> HttpResponse.ok()
                     .contentType(MediaType.APPLICATION_JSON)
                     .body("{\"statusCode\":200}");
+                case SUBJECT_NONSTANDARD_STATUS -> HttpResponse.ok().status(NONSTANDARD_STATUS, "Network Connect Timeout Error");
                 case SUBJECT_BAD_GATEWAY -> HttpResponse.status(HttpStatus.BAD_GATEWAY)
                     .contentType(MediaType.TEXT_HTML)
                     .body("<html><body>Bad Gateway</body></html>");
