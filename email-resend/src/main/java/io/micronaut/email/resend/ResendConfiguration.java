@@ -35,6 +35,8 @@ public interface ResendConfiguration extends Toggleable {
     String PROPERTY_ENABLED = PREFIX + ".enabled";
 
     /**
+     * Returns the Resend API key, set with {@code resend.api-key}. The public HTTP clients expect it as
+     * {@code Bearer <API key>} in their {@code authorization} parameter.
      *
      * @return Resend API key.
      */

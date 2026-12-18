@@ -44,7 +44,7 @@ public interface ReactiveResendClient {
     /**
      * Sends an email without blocking.
      *
-     * @param authorization Authorization HTTP header value
+     * @param authorization Authorization HTTP header value: {@code Bearer <API key>}
      * @param idempotencyKey Idempotency key
      * @param request Send email request
      * @return Send email response
@@ -58,7 +58,7 @@ public interface ReactiveResendClient {
     /**
      * Retrieves a single email without blocking. It requires an API key with full access.
      *
-     * @param authorization Authorization HTTP header value
+     * @param authorization Authorization HTTP header value: {@code Bearer <API key>}
      * @param id Email ID
      * @return A publisher which emits the email. It signals an {@link io.micronaut.http.client.exceptions.HttpClientResponseException} if Resend responds with an error, including HTTP status 404 if the email does not exist
      */

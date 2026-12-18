@@ -2,6 +2,7 @@ package io.micronaut.email.resend;
 
 import io.micronaut.context.ApplicationContext;
 import io.micronaut.context.annotation.Requires;
+import io.micronaut.email.resend.docs.EmailStatusService;
 import io.micronaut.email.resend.model.ResendEmail;
 import io.micronaut.email.resend.model.ResendEmailRequest;
 import io.micronaut.email.resend.model.ResendEmailResponse;
@@ -56,7 +57,10 @@ class ResendClientTest implements TestPropertyProvider {
     @Override
     public Map<String, String> getProperties() {
         resend = ApplicationContext.run(EmbeddedServer.class, Map.of("spec.name", MOCK_SPEC_NAME));
-        return Map.of("micronaut.http.services.resend.url", resend.getURL().toString());
+        return Map.of(
+            "micronaut.http.services.resend.url", resend.getURL().toString(),
+            "resend.api-key", "re_test"
+        );
     }
 
     @AfterAll
@@ -106,6 +110,12 @@ class ResendClientTest implements TestPropertyProvider {
     @Test
     void retrieveReactive() {
         assertExpectedEmail(Mono.from(reactiveClient.retrieve(AUTHORIZATION, EMAIL_ID)).block());
+    }
+
+    @Test
+    void retrieveWithTheConfiguredApiKey(EmailStatusService emailStatusService) {
+        assertEquals("delivered", emailStatusService.lastEvent(EMAIL_ID));
+        assertNull(emailStatusService.lastEvent(UNKNOWN_ID));
     }
 
     @Test

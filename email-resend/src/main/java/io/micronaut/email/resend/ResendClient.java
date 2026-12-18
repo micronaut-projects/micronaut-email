@@ -59,12 +59,14 @@ public interface ResendClient {
     String HEADER_IDEMPOTENCY_KEY = "Idempotency-Key";
 
     /**
-     * Sends an email.
+     * Sends an email. To send emails, prefer {@link io.micronaut.email.EmailSender}, which builds the authorization
+     * header and throws a {@link ResendEmailException} with Resend's error.
      *
-     * @param authorization Authorization HTTP header value
+     * @param authorization Authorization HTTP header value: {@code Bearer <API key>}
      * @param idempotencyKey Idempotency key
      * @param request Send email request
-     * @return Send email response
+     * @return Send email response, or {@code null} if the server responds with HTTP status 404, which usually means
+     * {@code micronaut.http.services.resend.url} does not point to the Resend API
      */
     @Post("/emails")
     @Nullable
@@ -75,7 +77,7 @@ public interface ResendClient {
     /**
      * Retrieves a single email. It requires an API key with full access.
      *
-     * @param authorization Authorization HTTP header value
+     * @param authorization Authorization HTTP header value: {@code Bearer <API key>}
      * @param id Email ID
      * @return The email, or {@code null} if Resend responds with HTTP status 404
      */

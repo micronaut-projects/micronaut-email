@@ -8,6 +8,7 @@ import io.micronaut.email.AsyncTransactionalEmailSender;
 import io.micronaut.email.Email;
 import io.micronaut.email.EmailSender;
 import io.micronaut.email.resend.docs.NewsletterService;
+import io.micronaut.email.resend.docs.WelcomeService;
 import io.micronaut.email.resend.model.ResendEmailRequest;
 import io.micronaut.email.resend.model.ResendEmailResponse;
 import io.micronaut.http.HttpHeaders;
@@ -37,6 +38,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -117,6 +119,17 @@ class ResendEmailSenderTest implements TestPropertyProvider {
         assertEquals("2026-10-01T10:00:00Z", json.get("scheduled_at"));
         assertEquals("<strong>Hello</strong> dear Micronaut user.", json.get("html"));
         assertEquals("Hello dear Micronaut user.", json.get("text"));
+    }
+
+    @Test
+    void templateIsSentWithoutBody(WelcomeService welcomeService) throws IOException {
+        assertEquals(EMAIL_ID, welcomeService.sendWelcome("receiver@example.com", "Sergio"));
+
+        Map<String, Object> json = json(mock());
+        assertEquals(Map.of("id", "welcome", "variables", Map.of("name", "Sergio")), json.get("template"));
+        assertEquals("Welcome, Sergio", json.get("subject"));
+        assertFalse(json.containsKey("html"));
+        assertFalse(json.containsKey("text"));
     }
 
     @Test

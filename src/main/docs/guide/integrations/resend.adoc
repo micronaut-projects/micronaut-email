@@ -10,9 +10,11 @@ You need to supply your Resend _API key_ via configuration:
 
 include::{includedir}configurationProperties/io.micronaut.email.resend.ResendConfigurationProperties.adoc[]
 
+TIP: Resend's own examples read the API key from the `RESEND_API_KEY` environment variable. Micronaut maps that environment variable to `resend.api-key`, so setting it is enough.
+
 == Customizing the request
 
-api:io.micronaut.email.Email[] covers the sender, recipients, subject, body and attachments. To use other Resend features, such as tags, custom headers, scheduled emails, templates or https://resend.com/docs/dashboard/emails/idempotency-keys[idempotency keys], use the `Consumer` variant of api:io.micronaut.email.EmailSender[] to customize the `ResendEmailRequest.Builder`, which builds the api:io.micronaut.email.resend.model.ResendEmailRequest[].
+api:io.micronaut.email.Email[] covers the sender, recipients, subject, body and attachments. To use other Resend features, such as tags, custom headers, scheduled emails, topics, Resend (hosted) templates or https://resend.com/docs/dashboard/emails/idempotency-keys[idempotency keys], use the `Consumer` variant of api:io.micronaut.email.EmailSender[] to customize the `ResendEmailRequest.Builder`, which builds the api:io.micronaut.email.resend.model.ResendEmailRequest[].
 
 [source,java]
 ----
@@ -22,7 +24,24 @@ include::email-resend/src/test/java/io/micronaut/email/resend/docs/NewsletterSer
 <1> Resend sends the email at that time.
 <2> If you retry a request, for example after a timeout, Resend sends the email only once. A retry must send the same request: Resend rejects a request that reuses an idempotency key with a different payload, so derive every field, including the schedule, from the method arguments rather than from the current time.
 
-NOTE: A Resend template cannot be combined with an HTML or text body. If you set a template, clear the body with `request.html(null).text(null)`.
+The sample blocks while it sends the email. See <<resend-blocking, Blocking and non-blocking>> before you call it from a controller.
+
+== Resend templates
+
+A https://resend.com/docs/dashboard/templates/introduction[Resend template] is stored and rendered by Resend. It is not related to the <<template, Templates>> integration, which renders the body in your application, for example with Micronaut Views.
+
+Resend rejects a request that combines a template with an HTML or text body. However, api:io.micronaut.email.Email[] requires a body and, with Micronaut Validation on the classpath, a subject. To send a Resend template with api:io.micronaut.email.EmailSender[], give the `Email` a placeholder body and clear it in the consumer:
+
+[source,java]
+----
+include::email-resend/src/test/java/io/micronaut/email/resend/docs/WelcomeService.java[indent=0,tag=clazz]
+----
+
+<1> The subject, sender and reply-to addresses of the request take precedence over the template's defaults.
+<2> `Email` requires a body.
+<3> Clear the body, so that Resend uses the template.
+
+[[resend-blocking]]
 
 == Blocking and non-blocking
 
@@ -30,7 +49,9 @@ api:io.micronaut.email.EmailSender[] blocks until Resend responds. Don't use it 
 
 == Errors
 
-If Resend responds with an https://resend.com/docs/api-reference/errors[error], the sender throws a api:io.micronaut.email.resend.ResendEmailException[]. It exposes the HTTP status code and the error name and message returned by Resend.
+If Resend responds with an https://resend.com/docs/api-reference/errors[error], the sender throws a api:io.micronaut.email.resend.ResendEmailException[]. It exposes the HTTP status code and the error name and message returned by Resend. Its cause is the `HttpClientResponseException`, whose response carries the HTTP headers, for example the rate limit headers Resend sends with an HTTP 429 response.
+
+If the request fails before Resend responds, for example on a connection error or a read timeout, the sender throws an api:io.micronaut.email.EmailException[], whose cause is the HTTP client exception. Resend may have sent the email anyway, so retry with the same idempotency key.
 
 == Resend HTTP Clients
 
@@ -39,7 +60,18 @@ The module provides two public declarative HTTP clients, which you can inject in
 * api:io.micronaut.email.resend.ResendClient[], which blocks.
 * api:io.micronaut.email.resend.ReactiveResendClient[], which returns a `Publisher` and does not block.
 
-Both clients can retrieve a sent email, for example, to check its last event (`sent`, `delivered`, `bounced`...). The `authorization` parameter expects the value `Bearer <API key>`. Retrieving emails requires a Resend API key with full access. If Resend does not find the email, `ResendClient` returns `null`, while the `ReactiveResendClient` publisher signals an `HttpClientResponseException` with HTTP status 404.
+To send emails, prefer api:io.micronaut.email.EmailSender[] or api:io.micronaut.email.AsyncEmailSender[]. Use the clients to retrieve a sent email, for example, to check its last event (`sent`, `delivered`, `bounced`...). Retrieving emails requires a Resend API key with full access.
+
+The `authorization` parameter expects the value `Bearer <API key>`. To use the configured API key, inject api:io.micronaut.email.resend.ResendConfiguration[]:
+
+[source,java]
+----
+include::email-resend/src/test/java/io/micronaut/email/resend/docs/EmailStatusService.java[indent=0,tag=clazz]
+----
+
+<1> If Resend does not find the email, `ResendClient` returns `null`, while the `ReactiveResendClient` publisher signals an `HttpClientResponseException` with HTTP status 404.
+
+The clients do not throw a `ResendEmailException`. If Resend responds with an error, they throw an `HttpClientResponseException`. Call `e.getResponse().getBody(ResendError.class)` to read the api:io.micronaut.email.resend.model.ResendError[] that Resend returned.
 
 == HTTP Client configuration
 
