@@ -95,7 +95,9 @@ class ResendEmailComposer implements EmailComposer<ResendEmailRequest.Builder> {
 
     private static ResendAttachment attachment(Attachment attachment) {
         if (attachment.getId() == null && INLINE.equals(attachment.getDisposition())) {
-            LOG.warn("Resend requires an attachment ID, sent as content_id, to inline the attachment {}", attachment.getFilename());
+            LOG.warn("Attachment {} has disposition 'inline' but no id, so Resend sends it as a regular attachment. "
+                + "Set an id, for example with Attachment.builder().id(\"logo\"), and reference it as cid:logo in the HTML body.",
+                attachment.getFilename());
         }
         return new ResendAttachment(
             Base64.getEncoder().encodeToString(attachment.getContent()),

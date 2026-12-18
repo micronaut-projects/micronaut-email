@@ -26,6 +26,7 @@ import io.micronaut.email.resend.model.ResendEmailRequest;
 import io.micronaut.email.resend.model.ResendEmailResponse;
 import io.micronaut.email.resend.model.ResendError;
 import io.micronaut.http.HttpHeaderValues;
+import io.micronaut.http.HttpStatus;
 import io.micronaut.http.client.exceptions.HttpClientException;
 import io.micronaut.http.client.exceptions.HttpClientResponseException;
 import jakarta.inject.Named;
@@ -55,6 +56,7 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
 
     private static final Logger LOG = LoggerFactory.getLogger(ResendEmailSender.class);
     private static final int MAX_CLIENT_MESSAGE_LENGTH = 200;
+    private static final String NOT_FOUND_HINT = " (check that micronaut.http.services.resend.url points to the Resend API)";
 
     private final ResendConfiguration configuration;
     private final ReactiveResendClient reactiveClient;
@@ -122,7 +124,11 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
         StringBuilder sb = new StringBuilder("Resend responded with HTTP ").append(statusCode);
         if (error == null) {
             // Without a Resend error, explain why the request failed, for example a 200 response without a body
-            return sb.append(": ").append(truncate(e.getMessage())).toString();
+            sb.append(": ").append(truncate(e.getMessage()));
+            if (statusCode == HttpStatus.NOT_FOUND.getCode()) {
+                sb.append(NOT_FOUND_HINT);
+            }
+            return sb.toString();
         }
         if (error.name() != null) {
             sb.append(" (").append(error.name()).append(')');

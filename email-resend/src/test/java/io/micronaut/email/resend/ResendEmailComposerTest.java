@@ -173,7 +173,8 @@ class ResendEmailComposerTest {
             logger.detachAppender(appender);
         }
 
-        assertEquals(List.of("Resend requires an attachment ID, sent as content_id, to inline the attachment inline.jpg"),
+        assertEquals(List.of("Attachment inline.jpg has disposition 'inline' but no id, so Resend sends it as a regular attachment. "
+                + "Set an id, for example with Attachment.builder().id(\"logo\"), and reference it as cid:logo in the HTML body."),
             appender.list.stream()
                 .filter(event -> event.getLevel() == Level.WARN)
                 .map(ILoggingEvent::getFormattedMessage)

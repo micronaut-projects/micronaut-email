@@ -211,7 +211,8 @@ class ResendEmailSenderTest implements TestPropertyProvider {
     private static void assertNotFound(ResendEmailException e) {
         assertEquals(404, e.getStatusCode());
         assertNull(e.getError());
-        assertEquals("Resend responded with HTTP 404: Client 'resend': Not Found", e.getMessage());
+        assertEquals("Resend responded with HTTP 404: Client 'resend': Not Found"
+            + " (check that micronaut.http.services.resend.url points to the Resend API)", e.getMessage());
     }
 
     private void assertRequest(String subject) throws IOException {
