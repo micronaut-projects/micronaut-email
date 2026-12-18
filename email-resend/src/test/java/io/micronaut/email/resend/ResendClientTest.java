@@ -68,10 +68,18 @@ class ResendClientTest implements TestPropertyProvider {
 
     @Test
     void send() {
-        ResendEmailResponse response = client.send(AUTHORIZATION, "key-1", request());
+        ResendEmailResponse response = client.send(AUTHORIZATION, null, request());
 
         assertNotNull(response);
         assertEquals(EMAIL_ID, response.id());
+    }
+
+    @Test
+    void sendWithIdempotencyKey() {
+        ResendEmailResponse response = client.send(AUTHORIZATION, "key-1", request());
+
+        assertNotNull(response);
+        assertEquals("key-1", response.id());
     }
 
     @Test
@@ -80,6 +88,14 @@ class ResendClientTest implements TestPropertyProvider {
 
         assertNotNull(response);
         assertEquals(EMAIL_ID, response.id());
+    }
+
+    @Test
+    void sendAsyncWithIdempotencyKey() {
+        ResendEmailResponse response = Mono.from(reactiveClient.sendAsync(AUTHORIZATION, "key-2", request())).block();
+
+        assertNotNull(response);
+        assertEquals("key-2", response.id());
     }
 
     @Test
@@ -154,13 +170,20 @@ class ResendClientTest implements TestPropertyProvider {
     @Controller("/emails")
     static class ResendMock {
 
+        /**
+         * Responds with the idempotency key as the email ID, if the request has one, to verify the client sends it.
+         */
         @Post
         HttpResponse<?> send(@Header(HttpHeaders.AUTHORIZATION) String authorization,
+                             @Header(HttpHeaders.USER_AGENT) String userAgent,
+                             @Header(ResendClient.HEADER_IDEMPOTENCY_KEY) @Nullable String idempotencyKey,
                              @Body Map<String, Object> body) {
-            if (!AUTHORIZATION.equals(authorization) || !"Hello".equals(body.get("subject"))) {
+            if (!AUTHORIZATION.equals(authorization)
+                || !ResendClient.USER_AGENT.equals(userAgent)
+                || !"Hello".equals(body.get("subject"))) {
                 return HttpResponse.badRequest();
             }
-            return HttpResponse.ok(Map.of("id", EMAIL_ID));
+            return HttpResponse.ok(Map.of("id", idempotencyKey == null ? EMAIL_ID : idempotencyKey));
         }
 
         @Get("/{id}")
