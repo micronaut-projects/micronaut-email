@@ -6,6 +6,7 @@ import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
 import io.micronaut.context.annotation.Property;
 import io.micronaut.email.Attachment;
+import io.micronaut.email.BodyType;
 import io.micronaut.email.Contact;
 import io.micronaut.email.Email;
 import io.micronaut.email.resend.model.ResendAttachment;
@@ -19,7 +20,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -151,6 +154,70 @@ class ResendEmailComposerTest {
             "Jane O'Neil-Smith <jane@example.com>",
             "José Núñez <jose@example.com>"
         ), request.to());
+    }
+
+    @Test
+    void displayNameWithASpecialCharacterIsQuoted(ResendEmailComposer composer) {
+        assertAll(Stream.of("Doe, John", "A (B)", "A <B>", "A [B]", "A: B", "A; B", "A @ B", "Dr. Who", "Back\\slash")
+            .map(name -> () -> assertEquals('"' + name.replace("\\", "\\\\") + "\" <john@example.com>", recipient(composer, name), name)));
+    }
+
+    @Test
+    void displayNameWithoutSpecialCharactersIsNotQuoted(ResendEmailComposer composer) {
+        assertAll(Stream.of("John", "John Doe", "O'Neil-Smith", "José Núñez", "a!#$%&*+/=?^_`{|}~")
+            .map(name -> () -> assertEquals(name + " <john@example.com>", recipient(composer, name), name)));
+    }
+
+    private static String recipient(ResendEmailComposer composer, String name) {
+        List<String> to = composer.compose(emailTo(new Contact("john@example.com", name))).build().to();
+        assertNotNull(to);
+        return to.get(0);
+    }
+
+    @Test
+    void emptyDisplayNameSendsTheAddressOnly(ResendEmailComposer composer) {
+        assertEquals(List.of("john@example.com"), composer.compose(emailTo(new Contact("john@example.com", ""))).build().to());
+    }
+
+    @Test
+    void htmlOnlyBody(ResendEmailComposer composer) {
+        Email email = Email.builder()
+            .from("sender@example.com")
+            .to("receiver@example.com")
+            .subject("Hello")
+            .body("<strong>HTML body</strong>", BodyType.HTML)
+            .build();
+
+        ResendEmailRequest request = composer.compose(email).build();
+
+        assertEquals("<strong>HTML body</strong>", request.html());
+        assertNull(request.text());
+    }
+
+    /**
+     * {@link Email} requires a body, but it does not enforce it without Micronaut Validation.
+     */
+    @Test
+    void emailWithoutBody(ResendEmailComposer composer) {
+        Email email = Email.builder()
+            .from("sender@example.com")
+            .to("receiver@example.com")
+            .subject("Hello")
+            .build();
+
+        ResendEmailRequest request = composer.compose(email).build();
+
+        assertNull(request.html());
+        assertNull(request.text());
+    }
+
+    private static Email emailTo(Contact to) {
+        return Email.builder()
+            .from("sender@example.com")
+            .to(to)
+            .subject("Hello")
+            .body("Text body")
+            .build();
     }
 
     @Test
