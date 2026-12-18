@@ -15,6 +15,7 @@
  */
 package io.micronaut.email.resend;
 
+import io.micronaut.core.annotation.Blocking;
 import io.micronaut.email.resend.model.ResendEmail;
 import io.micronaut.email.resend.model.ResendEmailRequest;
 import io.micronaut.email.resend.model.ResendEmailResponse;
@@ -35,6 +36,7 @@ import org.jspecify.annotations.Nullable;
  * @see <a href="https://resend.com/docs/api-reference/emails/retrieve-email">Retrieve Email</a>
  * @since 3.3.0
  */
+@Blocking
 @Client(id = ResendClient.SERVICE_ID, errorType = ResendError.class)
 @Header(name = HttpHeaders.USER_AGENT, value = ResendClient.USER_AGENT)
 public interface ResendClient {

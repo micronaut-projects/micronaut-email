@@ -16,6 +16,7 @@
 package io.micronaut.email.resend;
 
 import io.micronaut.context.annotation.Requires;
+import io.micronaut.core.annotation.Blocking;
 import io.micronaut.core.annotation.Internal;
 import io.micronaut.core.async.annotation.SingleResult;
 import io.micronaut.core.util.StringUtils;
@@ -83,7 +84,9 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
      * Blocks on the same request as {@link #sendAsync(Email, Consumer)}. The blocking declarative client cannot be used
      * because it returns {@code null} for HTTP 404 responses, which hides the status from the {@link ResendEmailException}.
      * The reactive client never completes empty: it signals a response without a body as an error.
+     * Don't call it in a Netty event loop thread; use {@link #sendAsync(Email, Consumer)} instead.
      */
+    @Blocking
     @Override
     public ResendEmailResponse send(Email email, Consumer<ResendEmailRequest.Builder> emailRequest) throws EmailException {
         return Mono.from(sendAsync(email, emailRequest)).block();
