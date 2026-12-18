@@ -54,8 +54,11 @@ import static org.junit.jupiter.api.Assertions.fail;
  *     <li>{@code MAILPIT_URL} (optional): URL of a Mailpit instance, reachable from the internet, which receives the emails of
  *     {@code RESEND_TO}. If set, the tests also verify the content of the email received by Mailpit. If not set, the tests
  *     check delivery and are then reported as skipped, because they could not check the content.
- *     Use {@code https://user:password@mailpit.example.com} if Mailpit uses basic authentication.</li>
+ *     Use {@code https://user:password@mailpit.example.com} if Mailpit uses basic authentication. Exception messages and test
+ *     reports may then contain the credentials, so don't publish the reports of such a run.</li>
  * </ul>
+ * <p>The test sends real emails and, with a full access key, reads the emails of the Resend team. Run it with a dedicated Resend
+ * team or domain, never from builds of untrusted pull requests.</p>
  */
 @EnabledIfEnvironmentVariable(named = "RESEND_API_KEY", matches = ".+")
 @EnabledIfEnvironmentVariable(named = "RESEND_FROM", matches = ".+")

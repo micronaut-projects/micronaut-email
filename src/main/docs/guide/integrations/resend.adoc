@@ -109,4 +109,6 @@ micronaut:
 
 If you set `micronaut.http.services.resend.url`, the HTTP Client sends the requests to that URL instead of the Resend API.
 
-The HTTP Client follows redirects by default and, for a redirected send, posts the email to the new location. The Resend API does not redirect requests, so if your network routes the requests through a proxy, consider setting `micronaut.http.services.resend.follow-redirects` to `false`.
+WARNING: The URL receives your API key and the content of your emails. Use an `https` URL to a server you trust, for example a test server in development.
+
+The HTTP Client follows redirects by default. When a redirect leads to another host, it drops the `Authorization` header, so the API key does not leave, but for a redirected send it posts the email, including its recipients and content, to the new location. The Resend API does not redirect requests, so if your network routes the requests through a proxy, consider setting `micronaut.http.services.resend.follow-redirects` to `false`.
