@@ -13,6 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -78,7 +79,7 @@ class ResendConfigurationPropertiesTest {
     @Test
     void configurationIsASingleton() {
         try (ApplicationContext ctx = ApplicationContext.run(Map.of("resend.api-key", "re_xxx"))) {
-            assertTrue(ctx.getBean(ResendConfiguration.class) == ctx.getBean(ResendConfiguration.class));
+            assertSame(ctx.getBean(ResendConfiguration.class), ctx.getBean(ResendConfiguration.class));
         }
     }
 
