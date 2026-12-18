@@ -5,12 +5,15 @@ import io.micronaut.context.annotation.Requires;
 import io.micronaut.core.type.Argument;
 import io.micronaut.email.AsyncEmailSender;
 import io.micronaut.email.AsyncTransactionalEmailSender;
+import io.micronaut.email.Attachment;
+import io.micronaut.email.Contact;
 import io.micronaut.email.Email;
 import io.micronaut.email.EmailSender;
 import io.micronaut.email.resend.docs.NewsletterService;
 import io.micronaut.email.resend.docs.WelcomeService;
 import io.micronaut.email.resend.model.ResendEmailRequest;
 import io.micronaut.email.resend.model.ResendEmailResponse;
+import io.micronaut.email.resend.model.ResendTemplate;
 import io.micronaut.http.HttpHeaders;
 import io.micronaut.http.HttpRequest;
 import io.micronaut.http.HttpResponse;
@@ -27,13 +30,17 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.inject.Singleton;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.reactivestreams.Publisher;
 import reactor.core.publisher.Mono;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.util.Base64;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -82,6 +89,11 @@ class ResendEmailSenderTest implements TestPropertyProvider {
         );
     }
 
+    @BeforeEach
+    void resetMock() {
+        mock().reset();
+    }
+
     @AfterAll
     void stopResend() {
         if (resend != null) {
@@ -104,6 +116,70 @@ class ResendEmailSenderTest implements TestPropertyProvider {
         assertNotNull(response);
         assertEquals(EMAIL_ID, response.id());
         assertRequest("Hello async");
+    }
+
+    @Test
+    void emailIsSentWithEveryField() throws IOException {
+        byte[] content = "attachment content".getBytes(StandardCharsets.UTF_8);
+        Email.Builder email = Email.builder()
+            .from(new Contact("sender@example.com", "Sender"))
+            .to("receiver@example.com")
+            .cc("cc@example.com")
+            .bcc("bcc@example.com")
+            .replyTo("support@example.com")
+            .subject("Every field")
+            .body("<strong>HTML body</strong>", "Text body")
+            .attachment(Attachment.builder()
+                .filename("cat.jpg")
+                .contentType("image/jpeg")
+                .content(content)
+                .id("cat")
+                .disposition("inline")
+                .build());
+
+        ResendEmailResponse response = emailSender.send(email, request -> request.idempotencyKey("every-field"));
+
+        assertEquals(EMAIL_ID, response.id());
+        ResendMock mock = mock();
+        assertEquals("every-field", mock.idempotencyKey);
+        Map<String, Object> expected = new LinkedHashMap<>();
+        expected.put("from", "Sender <sender@example.com>");
+        expected.put("to", List.of("receiver@example.com"));
+        expected.put("subject", "Every field");
+        expected.put("cc", List.of("cc@example.com"));
+        expected.put("bcc", List.of("bcc@example.com"));
+        expected.put("reply_to", List.of("support@example.com"));
+        expected.put("html", "<strong>HTML body</strong>");
+        expected.put("text", "Text body");
+        expected.put("attachments", List.of(Map.of(
+            "content", Base64.getEncoder().encodeToString(content),
+            "filename", "cat.jpg",
+            "content_type", "image/jpeg",
+            "content_id", "cat"
+        )));
+        assertEquals(expected, json(mock));
+    }
+
+    /**
+     * The sender does not validate the request: Resend validates it and responds with an error.
+     */
+    @Test
+    void requestIsNotValidatedBeforeItIsSent() throws IOException {
+        emailSender.send(email("Blank template ID"), request -> request
+            .template(new ResendTemplate(" ", null))
+            .text(null));
+
+        assertEquals(Map.of("id", " "), json(mock()).get("template"));
+    }
+
+    @Test
+    void consumerErrorIsThrownBySend() {
+        IllegalStateException failure = new IllegalStateException("consumer failed");
+
+        assertSame(failure, assertThrows(IllegalStateException.class, () -> emailSender.send(email("Hello"), request -> {
+            throw failure;
+        })));
+        assertNull(mock().body);
     }
 
     @Test
@@ -267,6 +343,9 @@ class ResendEmailSenderTest implements TestPropertyProvider {
             .body("Text body");
     }
 
+    /**
+     * Records the last request. {@link #resetMock()} clears it before each test, so a test never reads another test's request.
+     */
     @Requires(property = "spec.name", value = MOCK_SPEC_NAME)
     @Singleton
     static class ResendMock {
@@ -275,51 +354,55 @@ class ResendEmailSenderTest implements TestPropertyProvider {
         String idempotencyKey;
         String contentType;
         String body;
+
+        void reset() {
+            authorization = null;
+            userAgent = null;
+            idempotencyKey = null;
+            contentType = null;
+            body = null;
+        }
     }
 
+    /**
+     * Responds according to the subject of the request.
+     */
     @Requires(property = "spec.name", value = MOCK_SPEC_NAME)
     @Controller("/emails")
     static class ResendMockController {
         private final ResendMock mock;
+        private final JsonMapper jsonMapper;
 
-        ResendMockController(ResendMock mock) {
+        ResendMockController(ResendMock mock, JsonMapper jsonMapper) {
             this.mock = mock;
+            this.jsonMapper = jsonMapper;
         }
 
         @Post
-        HttpResponse<?> send(HttpRequest<?> request, @Body String body) {
+        HttpResponse<?> send(HttpRequest<?> request, @Body String body) throws IOException {
             mock.authorization = request.getHeaders().get(HttpHeaders.AUTHORIZATION);
             mock.userAgent = request.getHeaders().get(HttpHeaders.USER_AGENT);
             mock.idempotencyKey = request.getHeaders().get("Idempotency-Key");
             mock.contentType = request.getHeaders().get(HttpHeaders.CONTENT_TYPE);
             mock.body = body;
-            if (body.contains('"' + SUBJECT_INVALID + '"')) {
-                return HttpResponse.unprocessableEntity()
+            Object subject = jsonMapper.readValue(body, Argument.mapOf(String.class, Object.class)).get("subject");
+            return switch (subject instanceof String s ? s : "") {
+                case SUBJECT_INVALID -> HttpResponse.unprocessableEntity()
                     .contentType(MediaType.APPLICATION_JSON)
                     .body("{\"statusCode\":422,\"name\":\"validation_error\",\"message\":\"Invalid `from` field.\"}");
-            }
-            if (body.contains('"' + SUBJECT_NOT_FOUND + '"')) {
-                return HttpResponse.notFound();
-            }
-            if (body.contains('"' + SUBJECT_EMPTY_RESPONSE + '"')) {
-                return HttpResponse.ok();
-            }
-            if (body.contains('"' + SUBJECT_NAME_ONLY + '"')) {
-                return HttpResponse.status(HttpStatus.TOO_MANY_REQUESTS)
+                case SUBJECT_NOT_FOUND -> HttpResponse.notFound();
+                case SUBJECT_EMPTY_RESPONSE -> HttpResponse.ok();
+                case SUBJECT_NAME_ONLY -> HttpResponse.status(HttpStatus.TOO_MANY_REQUESTS)
                     .contentType(MediaType.APPLICATION_JSON)
                     .body("{\"name\":\"rate_limit_exceeded\"}");
-            }
-            if (body.contains('"' + SUBJECT_LONG_REASON + '"')) {
-                return HttpResponse.status(HttpStatus.BAD_REQUEST, LONG_REASON);
-            }
-            if (body.contains('"' + SUBJECT_BAD_GATEWAY + '"')) {
-                return HttpResponse.status(HttpStatus.BAD_GATEWAY)
+                case SUBJECT_LONG_REASON -> HttpResponse.status(HttpStatus.BAD_REQUEST, LONG_REASON);
+                case SUBJECT_BAD_GATEWAY -> HttpResponse.status(HttpStatus.BAD_GATEWAY)
                     .contentType(MediaType.TEXT_HTML)
                     .body("<html><body>Bad Gateway</body></html>");
-            }
-            return HttpResponse.ok()
-                .contentType(MediaType.APPLICATION_JSON)
-                .body("{\"id\":\"" + EMAIL_ID + "\"}");
+                default -> HttpResponse.ok()
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body("{\"id\":\"" + EMAIL_ID + "\"}");
+            };
         }
     }
 }
