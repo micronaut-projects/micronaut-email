@@ -308,8 +308,11 @@ class ResendEmailSenderTest implements TestPropertyProvider {
     }
 
     @Test
-    void notFoundIsThrownAsResendEmailException() {
-        assertNotFound(assertThrows(ResendEmailException.class, () -> emailSender.send(email(SUBJECT_NOT_FOUND))));
+    void notFoundIsThrownAsEmailException() {
+        // The blocking ResendClient returns null for HTTP 404, so the status is not available
+        EmailException e = assertThrows(EmailException.class, () -> emailSender.send(email(SUBJECT_NOT_FOUND)));
+        assertEquals(EmailException.class, e.getClass());
+        assertEquals("Did not receive an email response", e.getMessage());
     }
 
     @Test

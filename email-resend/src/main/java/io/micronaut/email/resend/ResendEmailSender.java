@@ -62,17 +62,21 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
     private static final String INVALID_IDEMPOTENCY_KEY = "A Resend idempotency key must have 1 to 256 printable ASCII characters, without spaces";
     private static final String MISSING_ID = "Resend responded without an email ID (check that micronaut.http.services.resend.url points to the Resend API)";
     private static final String NOT_FOUND_HINT = " (check that micronaut.http.services.resend.url points to the Resend API)";
+    private static final String DID_NOT_RECEIVE_AN_EMAIL_RESPONSE = "Did not receive an email response";
 
-    private final ResendConfiguration configuration;
-    private final ReactiveResendClient reactiveClient;
+    private final ResendClient resendClient;
+    private final ReactiveResendClient asyncResendClient;
     private final ResendEmailComposer composer;
+    private final String authorization;
 
     ResendEmailSender(ResendConfiguration configuration,
-                      ReactiveResendClient reactiveClient,
+                      ResendClient resendClient,
+                      ReactiveResendClient asyncResendClient,
                       ResendEmailComposer composer) {
-        this.configuration = configuration;
-        this.reactiveClient = reactiveClient;
+        this.resendClient = resendClient;
+        this.asyncResendClient = asyncResendClient;
         this.composer = composer;
+        this.authorization = HttpHeaderValues.AUTHORIZATION_PREFIX_BEARER + " " + configuration.getApiKey();
     }
 
     @Override
@@ -81,15 +85,23 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
     }
 
     /**
-     * Blocks on the same request as {@link #sendAsync(Email, Consumer)}. The blocking declarative client cannot be used
-     * because it returns {@code null} for HTTP 404 responses, which hides the status from the {@link ResendEmailException}.
-     * The reactive client never completes empty: it signals a response without a body as an error.
+     * Sends the email with the blocking {@link ResendClient}. Any HTTP client failure, including a connection error,
+     * is thrown as an {@link EmailException}. The blocking client returns {@code null} for HTTP 404 responses, which this
+     * method reports as an {@link EmailException} without the status.
      * Don't call it in a Netty event loop thread; use {@link #sendAsync(Email, Consumer)} instead.
      */
     @Blocking
     @Override
     public ResendEmailResponse send(Email email, Consumer<ResendEmailRequest.Builder> emailRequest) throws EmailException {
-        return Mono.from(sendAsync(email, emailRequest)).block();
+        ResendEmailRequest.Builder builder = compose(email, emailRequest);
+        String idempotencyKey = validIdempotencyKey(builder.getIdempotencyKey());
+        try {
+            ResendEmailResponse response = resendClient.send(authorization, idempotencyKey, builder.build());
+            traceEmailResponse(response);
+            return response;
+        } catch (HttpClientException e) {
+            throw emailException(e);
+        }
     }
 
     @Override
@@ -98,19 +110,16 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
         return Mono.defer(() -> {
                 ResendEmailRequest.Builder builder = compose(email, emailRequest);
                 String idempotencyKey = validIdempotencyKey(builder.getIdempotencyKey());
-                return Mono.from(reactiveClient.sendAsync(authorization(), idempotencyKey, builder.build()));
+                return Mono.from(asyncResendClient.sendAsync(authorization, idempotencyKey, builder.build()));
             })
             .onErrorMap(HttpClientException.class, ResendEmailSender::emailException)
             .handle((response, sink) -> {
-                // Another server than Resend, for example a proxy, may respond with a success status and another JSON body
-                if (StringUtils.isEmpty(response.id())) {
-                    sink.error(new EmailException(MISSING_ID));
-                    return;
+                try {
+                    traceEmailResponse(response);
+                    sink.next(response);
+                } catch (EmailException e) {
+                    sink.error(e);
                 }
-                if (LOG.isTraceEnabled()) {
-                    LOG.trace("Email ID: {}", response.id());
-                }
-                sink.next(response);
             });
     }
 
@@ -142,10 +151,6 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
         return collection == null ? 0 : collection.size();
     }
 
-    private String authorization() {
-        return HttpHeaderValues.AUTHORIZATION_PREFIX_BEARER + " " + configuration.getApiKey();
-    }
-
     private static EmailException emailException(HttpClientException e) {
         if (e instanceof HttpClientResponseException responseException) {
             int statusCode = responseException.code();
@@ -174,4 +179,16 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
         return sb.toString();
     }
 
+    private static void traceEmailResponse(@Nullable ResendEmailResponse response) {
+        if (response == null) {
+            throw new EmailException(DID_NOT_RECEIVE_AN_EMAIL_RESPONSE);
+        }
+        // Another server than Resend, for example a proxy, may respond with a success status and another JSON body
+        if (!StringUtils.hasText(response.id())) {
+            throw new EmailException(MISSING_ID);
+        }
+        if (LOG.isTraceEnabled()) {
+            LOG.trace("Email ID: {}", response.id());
+        }
+    }
 }
