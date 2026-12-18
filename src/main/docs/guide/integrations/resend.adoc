@@ -22,7 +22,7 @@ include::email-resend/src/test/java/io/micronaut/email/resend/docs/NewsletterSer
 ----
 
 <1> Resend sends the email at that time.
-<2> If you retry a request, for example after a timeout, Resend sends the email only once. A retry must send the same request: Resend rejects a request that reuses an idempotency key with a different payload, so derive every field, including the schedule, from the method arguments rather than from the current time.
+<2> If you retry a request, for example after a timeout, Resend sends the email only once. A retry must send the same request: Resend rejects a request that reuses an idempotency key with a different payload, so derive every field, including the schedule, from the method arguments rather than from the current time. The key travels as an HTTP header: it must have 1 to 256 printable ASCII characters, without spaces. Build it from identifiers rather than from personal data such as the email address.
 
 The sample blocks while it sends the email. See <<resend-blocking, Blocking and non-blocking>> before you call it from a controller.
 
@@ -74,7 +74,9 @@ The module provides two public declarative HTTP clients, which you can inject in
 * api:io.micronaut.email.resend.ResendClient[], which blocks.
 * api:io.micronaut.email.resend.ReactiveResendClient[], which returns a `Publisher` and does not block.
 
-To send emails, prefer api:io.micronaut.email.EmailSender[] or api:io.micronaut.email.AsyncEmailSender[]. Use the clients to retrieve a sent email, for example, to check its last event (`sent`, `delivered`, `bounced`...). Retrieving emails requires a Resend API key with full access.
+To send emails, prefer api:io.micronaut.email.EmailSender[] or api:io.micronaut.email.AsyncEmailSender[]. Use the clients to retrieve a sent email, for example, to check its last event (`sent`, `delivered`, `bounced`...). Retrieving emails requires a Resend API key with full access. Use an API key restricted to sending if your application does not retrieve emails.
+
+WARNING: An email ID is not an authorization token. With a full access API key, the clients retrieve any email of your Resend team, including its recipients and content. Before you return anything that the clients retrieve to a user, check that the email belongs to that user, for example by storing the ID that the sender returns with the user's record.
 
 The `authorization` parameter expects the value `Bearer <API key>`. To use the configured API key, inject api:io.micronaut.email.resend.ResendConfiguration[]:
 
@@ -106,3 +108,5 @@ micronaut:
 `pool.max-concurrent-http1-connections` limits the connections to Resend. `max-content-length` is the largest response the client accepts, 10 MB by default. Increase it if you retrieve emails whose content is larger.
 
 If you set `micronaut.http.services.resend.url`, the HTTP Client sends the requests to that URL instead of the Resend API.
+
+The HTTP Client follows redirects by default and, for a redirected send, posts the email to the new location. The Resend API does not redirect requests, so if your network routes the requests through a proxy, consider setting `micronaut.http.services.resend.follow-redirects` to `false`.

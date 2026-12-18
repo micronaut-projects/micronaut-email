@@ -39,7 +39,7 @@ import java.util.Map;
  * @param replyTo Reply-To addresses.
  * @param html HTML body.
  * @param text Text body.
- * @param headers Custom email headers.
+ * @param headers Custom email headers. Resend adds them to the email as they are, so do not pass untrusted input.
  * @param attachments Attachments.
  * @param tags Tags.
  * @param scheduledAt When to send the email. Either natural language, such as {@code in 1 min}, or an ISO 8601 date.
@@ -221,7 +221,8 @@ public record ResendEmailRequest(
 
         /**
          *
-         * @param headers Custom email headers. They replace any header previously set.
+         * @param headers Custom email headers. They replace any header previously set. Resend adds them to the email as
+         *                they are, so do not pass untrusted input.
          * @return The builder
          */
         public Builder headers(@Nullable Map<String, String> headers) {
@@ -232,7 +233,7 @@ public record ResendEmailRequest(
         /**
          *
          * @param name Name of the custom email header to add.
-         * @param value Value of the custom email header to add.
+         * @param value Value of the custom email header to add. Resend adds it to the email as it is, so do not pass untrusted input.
          * @return The builder
          */
         public Builder header(String name, String value) {

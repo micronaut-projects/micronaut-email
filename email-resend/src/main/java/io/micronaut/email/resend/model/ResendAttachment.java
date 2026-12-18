@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @param content Base64-encoded attachment content.
  * @param filename File name.
- * @param path URL where the attachment is hosted.
+ * @param path URL where the attachment is hosted. Resend downloads it, so do not pass a URL from untrusted input.
  * @param contentType Content type. Resend derives it from the file name if not set.
  * @param contentId Content-ID to embed the attachment inline with {@code cid:}.
  * @since 3.3.0
