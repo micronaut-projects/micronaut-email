@@ -18,6 +18,7 @@ package io.micronaut.email.resend.model;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.micronaut.serde.annotation.Serdeable;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * Response of the Resend send email API.
@@ -28,6 +29,6 @@ import io.micronaut.serde.annotation.Serdeable;
 @Serdeable
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ResendEmailResponse(
-    @JsonProperty("id") String id
+    @JsonProperty("id") @NotBlank String id
 ) {
 }

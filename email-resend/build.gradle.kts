@@ -3,6 +3,7 @@ plugins {
 }
 dependencies {
     annotationProcessor(mnSerde.micronaut.serde.processor)
+    annotationProcessor(mnValidation.micronaut.validation.processor)
     api(projects.micronautEmail)
     api(mnSerde.micronaut.serde.api)
     api(mn.jackson.annotations)
@@ -11,9 +12,11 @@ dependencies {
 
     testAnnotationProcessor(mn.micronaut.inject.java)
     testAnnotationProcessor(mnSerde.micronaut.serde.processor)
+    testAnnotationProcessor(mnValidation.micronaut.validation.processor)
     testImplementation(mn.micronaut.http.client)
     testImplementation(mn.micronaut.http.server.netty)
     testImplementation(mnSerde.micronaut.serde.jackson)
+    testImplementation(mnValidation.micronaut.validation)
 }
 micronautBuild {
     binaryCompatibility.enabled = false

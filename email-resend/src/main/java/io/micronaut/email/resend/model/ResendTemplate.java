@@ -18,6 +18,7 @@ package io.micronaut.email.resend.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.micronaut.serde.annotation.Serdeable;
+import jakarta.validation.constraints.NotBlank;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
@@ -32,7 +33,7 @@ import java.util.Map;
 @Serdeable
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public record ResendTemplate(
-    @JsonProperty("id") String id,
+    @JsonProperty("id") @NotBlank String id,
     @JsonProperty("variables") @Nullable Map<String, Object> variables
 ) {
 }

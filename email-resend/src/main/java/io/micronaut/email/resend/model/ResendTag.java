@@ -17,6 +17,7 @@ package io.micronaut.email.resend.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.micronaut.serde.annotation.Serdeable;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * A tag of a Resend email.
@@ -27,7 +28,7 @@ import io.micronaut.serde.annotation.Serdeable;
  */
 @Serdeable
 public record ResendTag(
-    @JsonProperty("name") String name,
-    @JsonProperty("value") String value
+    @JsonProperty("name") @NotBlank String name,
+    @JsonProperty("value") @NotBlank String value
 ) {
 }

@@ -18,6 +18,7 @@ package io.micronaut.email.resend.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.micronaut.serde.annotation.Serdeable;
+import jakarta.validation.Valid;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
@@ -58,11 +59,11 @@ public record ResendEmailRequest(
     @JsonProperty("html") @Nullable String html,
     @JsonProperty("text") @Nullable String text,
     @JsonProperty("headers") @Nullable Map<String, String> headers,
-    @JsonProperty("attachments") @Nullable List<ResendAttachment> attachments,
-    @JsonProperty("tags") @Nullable List<ResendTag> tags,
+    @JsonProperty("attachments") @Nullable List<@Valid ResendAttachment> attachments,
+    @JsonProperty("tags") @Nullable List<@Valid ResendTag> tags,
     @JsonProperty("scheduled_at") @Nullable String scheduledAt,
     @JsonProperty("topic_id") @Nullable String topicId,
-    @JsonProperty("template") @Nullable ResendTemplate template
+    @JsonProperty("template") @Valid @Nullable ResendTemplate template
 ) {
 
     /**
