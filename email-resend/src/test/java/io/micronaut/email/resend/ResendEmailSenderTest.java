@@ -5,7 +5,6 @@ import io.micronaut.context.annotation.Requires;
 import io.micronaut.core.type.Argument;
 import io.micronaut.email.AsyncEmailSender;
 import io.micronaut.email.Email;
-import io.micronaut.email.EmailException;
 import io.micronaut.email.EmailSender;
 import io.micronaut.email.resend.docs.NewsletterService;
 import io.micronaut.email.resend.model.ResendEmailRequest;
@@ -34,8 +33,6 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -49,6 +46,7 @@ class ResendEmailSenderTest implements TestPropertyProvider {
     private static final String SUBJECT_INVALID = "invalid";
     private static final String SUBJECT_NOT_FOUND = "not found";
     private static final String SUBJECT_BAD_GATEWAY = "bad gateway";
+    private static final String SUBJECT_EMPTY_RESPONSE = "empty response";
 
     private EmbeddedServer resend;
 
@@ -135,11 +133,39 @@ class ResendEmailSenderTest implements TestPropertyProvider {
     }
 
     @Test
-    void notFoundIsThrownAsEmailException() {
-        assertThrows(EmailException.class, () -> emailSender.send(email(SUBJECT_NOT_FOUND)));
+    void notFoundIsThrownAsResendEmailException() {
+        assertNotFound(assertThrows(ResendEmailException.class, () -> emailSender.send(email(SUBJECT_NOT_FOUND))));
+    }
 
+    @Test
+    void notFoundIsEmittedAsResendEmailException() {
         Mono<ResendEmailResponse> response = Mono.from(asyncEmailSender.sendAsync(email(SUBJECT_NOT_FOUND)));
-        assertThrows(EmailException.class, response::block);
+
+        assertNotFound(assertThrows(ResendEmailException.class, response::block));
+    }
+
+    @Test
+    void responseWithoutBodyIsThrownAsResendEmailException() {
+        assertEmptyResponse(assertThrows(ResendEmailException.class, () -> emailSender.send(email(SUBJECT_EMPTY_RESPONSE))));
+    }
+
+    @Test
+    void responseWithoutBodyIsEmittedAsResendEmailException() {
+        Mono<ResendEmailResponse> response = Mono.from(asyncEmailSender.sendAsync(email(SUBJECT_EMPTY_RESPONSE)));
+
+        assertEmptyResponse(assertThrows(ResendEmailException.class, response::block));
+    }
+
+    private static void assertEmptyResponse(ResendEmailException e) {
+        assertEquals(200, e.getStatusCode());
+        assertNull(e.getError());
+        assertEquals("Resend responded with HTTP 200", e.getMessage());
+    }
+
+    private static void assertNotFound(ResendEmailException e) {
+        assertEquals(404, e.getStatusCode());
+        assertNull(e.getError());
+        assertEquals("Resend responded with HTTP 404", e.getMessage());
     }
 
     private void assertRequest(String subject) throws IOException {
@@ -163,7 +189,6 @@ class ResendEmailSenderTest implements TestPropertyProvider {
         assertEquals("Invalid `from` field.", e.getError().message());
         assertEquals("Resend responded with HTTP 422 (validation_error): Invalid `from` field.", e.getMessage());
         assertNotNull(e.getCause());
-        assertFalse(assertInstanceOf(EmailException.class, e).getMessage().isEmpty());
     }
 
     private ResendMock mock() {
@@ -215,6 +240,9 @@ class ResendEmailSenderTest implements TestPropertyProvider {
             }
             if (body.contains('"' + SUBJECT_NOT_FOUND + '"')) {
                 return HttpResponse.notFound();
+            }
+            if (body.contains('"' + SUBJECT_EMPTY_RESPONSE + '"')) {
+                return HttpResponse.ok();
             }
             if (body.contains('"' + SUBJECT_BAD_GATEWAY + '"')) {
                 return HttpResponse.status(HttpStatus.BAD_GATEWAY)

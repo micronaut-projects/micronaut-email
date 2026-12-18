@@ -54,19 +54,15 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
     public static final String NAME = "resend";
 
     private static final Logger LOG = LoggerFactory.getLogger(ResendEmailSender.class);
-    private static final String EMPTY_RESPONSE = "Resend responded without an email ID";
 
     private final ResendConfiguration configuration;
-    private final ResendClient client;
     private final ReactiveResendClient reactiveClient;
     private final ResendEmailComposer composer;
 
     ResendEmailSender(ResendConfiguration configuration,
-                      ResendClient client,
                       ReactiveResendClient reactiveClient,
                       ResendEmailComposer composer) {
         this.configuration = configuration;
-        this.client = client;
         this.reactiveClient = reactiveClient;
         this.composer = composer;
     }
@@ -76,22 +72,14 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
         return NAME;
     }
 
+    /**
+     * Blocks on the same request as {@link #sendAsync(Email, Consumer)}. The blocking declarative client cannot be used
+     * because it returns {@code null} for HTTP 404 responses, which hides the status from the {@link ResendEmailException}.
+     * The reactive client never completes empty: it signals a response without a body as an error.
+     */
     @Override
     public ResendEmailResponse send(Email email, Consumer<ResendEmailRequest.Builder> emailRequest) throws EmailException {
-        ResendEmailRequest.Builder builder = compose(email, emailRequest);
-        ResendEmailResponse response;
-        try {
-            response = client.send(authorization(), builder.getIdempotencyKey(), builder.build());
-        } catch (HttpClientException e) {
-            throw emailException(e);
-        }
-        if (response == null) {
-            throw new EmailException(EMPTY_RESPONSE);
-        }
-        if (LOG.isTraceEnabled()) {
-            LOG.trace("Email ID: {}", response.id());
-        }
-        return response;
+        return Mono.from(sendAsync(email, emailRequest)).block();
     }
 
     @Override
@@ -100,7 +88,11 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
         ResendEmailRequest.Builder builder = compose(email, emailRequest);
         return Mono.from(reactiveClient.sendAsync(authorization(), builder.getIdempotencyKey(), builder.build()))
             .onErrorMap(HttpClientException.class, ResendEmailSender::emailException)
-            .switchIfEmpty(Mono.error(() -> new EmailException(EMPTY_RESPONSE)));
+            .doOnNext(response -> {
+                if (LOG.isTraceEnabled()) {
+                    LOG.trace("Email ID: {}", response.id());
+                }
+            });
     }
 
     private ResendEmailRequest.Builder compose(Email email, Consumer<ResendEmailRequest.Builder> emailRequest) {

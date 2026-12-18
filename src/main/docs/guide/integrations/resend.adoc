@@ -31,7 +31,7 @@ If Resend responds with an https://resend.com/docs/api-reference/errors[error], 
 
 == Resend HTTP Clients
 
-The integration sends the requests with two public declarative HTTP clients, which you can also inject in your application:
+The module provides two public declarative HTTP clients, which you can inject in your application:
 
 * api:io.micronaut.email.resend.ResendClient[], which blocks.
 * api:io.micronaut.email.resend.ReactiveResendClient[], which returns a `Publisher` and does not block.
