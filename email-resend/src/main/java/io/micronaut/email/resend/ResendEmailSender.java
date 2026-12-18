@@ -41,7 +41,7 @@ import java.util.function.Consumer;
 /**
  * <a href="https://resend.com">Resend</a> implementation of {@link TransactionalEmailSender} and {@link AsyncTransactionalEmailSender}.
  */
-@Requires(beans = { ResendConfiguration.class, ResendEmailComposer.class, ResendClient.class })
+@Requires(beans = { ResendConfiguration.class, ResendEmailComposer.class, ResendClient.class, ReactiveResendClient.class })
 @Named(ResendEmailSender.NAME)
 @Singleton
 @Internal
@@ -58,13 +58,16 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
 
     private final ResendConfiguration configuration;
     private final ResendClient client;
+    private final ReactiveResendClient reactiveClient;
     private final ResendEmailComposer composer;
 
     ResendEmailSender(ResendConfiguration configuration,
                       ResendClient client,
+                      ReactiveResendClient reactiveClient,
                       ResendEmailComposer composer) {
         this.configuration = configuration;
         this.client = client;
+        this.reactiveClient = reactiveClient;
         this.composer = composer;
     }
 
@@ -101,7 +104,7 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
             LOG.trace("Sending email to {}", email.getTo());
         }
         ResendEmailRequest.Builder builder = composer.compose(email, emailRequest);
-        return Mono.from(client.sendAsync(authorization(), builder.getIdempotencyKey(), builder.build()))
+        return Mono.from(reactiveClient.sendAsync(authorization(), builder.getIdempotencyKey(), builder.build()))
             .onErrorMap(HttpClientException.class, ResendEmailSender::emailException)
             .switchIfEmpty(Mono.error(() -> new EmailException(EMPTY_RESPONSE)));
     }

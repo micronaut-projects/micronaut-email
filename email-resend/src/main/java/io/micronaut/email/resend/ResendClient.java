@@ -15,27 +15,29 @@
  */
 package io.micronaut.email.resend;
 
-import io.micronaut.core.annotation.Internal;
-import io.micronaut.core.async.annotation.SingleResult;
+import io.micronaut.email.resend.model.ResendEmail;
 import io.micronaut.email.resend.model.ResendEmailRequest;
 import io.micronaut.email.resend.model.ResendEmailResponse;
 import io.micronaut.email.resend.model.ResendError;
 import io.micronaut.http.HttpHeaders;
 import io.micronaut.http.annotation.Body;
+import io.micronaut.http.annotation.Get;
 import io.micronaut.http.annotation.Header;
+import io.micronaut.http.annotation.PathVariable;
 import io.micronaut.http.annotation.Post;
 import io.micronaut.http.client.annotation.Client;
 import org.jspecify.annotations.Nullable;
-import org.reactivestreams.Publisher;
 
 /**
- * Declarative HTTP client for the Resend API.
+ * Blocking declarative HTTP client for the Resend API. Don't use it in a Netty event loop thread; use {@link ReactiveResendClient} instead.
+ * The {@code authorization} parameters expect the value {@code Bearer <API key>}.
  * @see <a href="https://resend.com/docs/api-reference/emails/send-email">Send Email</a>
+ * @see <a href="https://resend.com/docs/api-reference/emails/retrieve-email">Retrieve Email</a>
+ * @since 3.3.0
  */
-@Internal
 @Client(id = ResendClient.SERVICE_ID, errorType = ResendError.class)
 @Header(name = HttpHeaders.USER_AGENT, value = ResendClient.USER_AGENT)
-interface ResendClient {
+public interface ResendClient {
     /**
      * HTTP Client service ID.
      */
@@ -71,16 +73,14 @@ interface ResendClient {
                              @Body ResendEmailRequest request);
 
     /**
-     * Sends an email without blocking.
+     * Retrieves a single email. It requires an API key with full access.
      *
      * @param authorization Authorization HTTP header value
-     * @param idempotencyKey Idempotency key
-     * @param request Send email request
-     * @return Send email response
+     * @param id Email ID
+     * @return The email, or {@code null} if Resend responds with HTTP status 404
      */
-    @Post("/emails")
-    @SingleResult
-    Publisher<ResendEmailResponse> sendAsync(@Header(HttpHeaders.AUTHORIZATION) String authorization,
-                                             @Nullable @Header(HEADER_IDEMPOTENCY_KEY) String idempotencyKey,
-                                             @Body ResendEmailRequest request);
+    @Get("/emails/{id}")
+    @Nullable
+    ResendEmail retrieve(@Header(HttpHeaders.AUTHORIZATION) String authorization,
+                         @PathVariable String id);
 }

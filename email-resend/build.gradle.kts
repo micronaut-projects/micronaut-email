@@ -17,6 +17,7 @@ dependencies {
     testImplementation(mn.micronaut.http.server.netty)
     testImplementation(mnSerde.micronaut.serde.jackson)
     testImplementation(mnValidation.micronaut.validation)
+    testImplementation(projects.testSuiteUtils)
 }
 micronautBuild {
     binaryCompatibility.enabled = false
