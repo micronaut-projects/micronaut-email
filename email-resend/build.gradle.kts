@@ -18,6 +18,7 @@ dependencies {
     testImplementation(mnSerde.micronaut.serde.jackson)
     testImplementation(mnValidation.micronaut.validation)
     testImplementation(projects.testSuiteUtils)
+    testImplementation(projects.micronautEmailMailpitHttpClient)
 }
 micronautBuild {
     binaryCompatibility.enabled = false

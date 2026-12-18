@@ -41,7 +41,7 @@ import java.util.function.Consumer;
 /**
  * <a href="https://resend.com">Resend</a> implementation of {@link TransactionalEmailSender} and {@link AsyncTransactionalEmailSender}.
  */
-@Requires(beans = { ResendConfiguration.class, ResendEmailComposer.class, ResendClient.class, ReactiveResendClient.class })
+@Requires(beans = ResendConfiguration.class)
 @Named(ResendEmailSender.NAME)
 @Singleton
 @Internal
@@ -78,10 +78,7 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
 
     @Override
     public ResendEmailResponse send(Email email, Consumer<ResendEmailRequest.Builder> emailRequest) throws EmailException {
-        if (LOG.isTraceEnabled()) {
-            LOG.trace("Sending email to {}", email.getTo());
-        }
-        ResendEmailRequest.Builder builder = composer.compose(email, emailRequest);
+        ResendEmailRequest.Builder builder = compose(email, emailRequest);
         ResendEmailResponse response;
         try {
             response = client.send(authorization(), builder.getIdempotencyKey(), builder.build());
@@ -100,13 +97,17 @@ class ResendEmailSender implements TransactionalEmailSender<ResendEmailRequest.B
     @Override
     @SingleResult
     public Publisher<ResendEmailResponse> sendAsync(Email email, Consumer<ResendEmailRequest.Builder> emailRequest) throws EmailException {
-        if (LOG.isTraceEnabled()) {
-            LOG.trace("Sending email to {}", email.getTo());
-        }
-        ResendEmailRequest.Builder builder = composer.compose(email, emailRequest);
+        ResendEmailRequest.Builder builder = compose(email, emailRequest);
         return Mono.from(reactiveClient.sendAsync(authorization(), builder.getIdempotencyKey(), builder.build()))
             .onErrorMap(HttpClientException.class, ResendEmailSender::emailException)
             .switchIfEmpty(Mono.error(() -> new EmailException(EMPTY_RESPONSE)));
+    }
+
+    private ResendEmailRequest.Builder compose(Email email, Consumer<ResendEmailRequest.Builder> emailRequest) {
+        if (LOG.isTraceEnabled()) {
+            LOG.trace("Sending email to {}", email.getTo());
+        }
+        return composer.compose(email, emailRequest);
     }
 
     private String authorization() {

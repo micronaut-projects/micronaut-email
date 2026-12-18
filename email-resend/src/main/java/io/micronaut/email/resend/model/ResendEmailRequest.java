@@ -125,10 +125,7 @@ public record ResendEmailRequest(
          * @return The builder
          */
         public Builder addTo(String to) {
-            if (this.to == null) {
-                this.to = new ArrayList<>();
-            }
-            this.to.add(to);
+            this.to = add(this.to, to);
             return this;
         }
 
@@ -158,10 +155,7 @@ public record ResendEmailRequest(
          * @return The builder
          */
         public Builder addCc(String cc) {
-            if (this.cc == null) {
-                this.cc = new ArrayList<>();
-            }
-            this.cc.add(cc);
+            this.cc = add(this.cc, cc);
             return this;
         }
 
@@ -181,10 +175,7 @@ public record ResendEmailRequest(
          * @return The builder
          */
         public Builder addBcc(String bcc) {
-            if (this.bcc == null) {
-                this.bcc = new ArrayList<>();
-            }
-            this.bcc.add(bcc);
+            this.bcc = add(this.bcc, bcc);
             return this;
         }
 
@@ -204,10 +195,7 @@ public record ResendEmailRequest(
          * @return The builder
          */
         public Builder addReplyTo(String replyTo) {
-            if (this.replyTo == null) {
-                this.replyTo = new ArrayList<>();
-            }
-            this.replyTo.add(replyTo);
+            this.replyTo = add(this.replyTo, replyTo);
             return this;
         }
 
@@ -271,10 +259,7 @@ public record ResendEmailRequest(
          * @return The builder
          */
         public Builder attachment(ResendAttachment attachment) {
-            if (this.attachments == null) {
-                this.attachments = new ArrayList<>();
-            }
-            this.attachments.add(attachment);
+            this.attachments = add(this.attachments, attachment);
             return this;
         }
 
@@ -295,10 +280,7 @@ public record ResendEmailRequest(
          * @return The builder
          */
         public Builder tag(String name, String value) {
-            if (this.tags == null) {
-                this.tags = new ArrayList<>();
-            }
-            this.tags.add(new ResendTag(name, value));
+            this.tags = add(this.tags, new ResendTag(name, value));
             return this;
         }
 
@@ -383,6 +365,12 @@ public record ResendEmailRequest(
                 topicId,
                 template
             );
+        }
+
+        private static <T> List<T> add(@Nullable List<T> list, T value) {
+            List<T> result = list == null ? new ArrayList<>() : list;
+            result.add(value);
+            return result;
         }
 
         private static <T> @Nullable List<T> copy(@Nullable List<T> list) {

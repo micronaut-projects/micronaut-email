@@ -1,6 +1,5 @@
 package io.micronaut.email.resend;
 
-import io.micronaut.context.BeanProvider;
 import io.micronaut.email.AsyncEmailSender;
 import io.micronaut.email.Attachment;
 import io.micronaut.email.Email;
@@ -9,12 +8,18 @@ import io.micronaut.email.resend.model.ResendEmail;
 import io.micronaut.email.resend.model.ResendEmailRequest;
 import io.micronaut.email.resend.model.ResendEmailResponse;
 import io.micronaut.email.resend.model.ResendError;
+import io.micronaut.email.mailpit.client.MailpitClient;
+import io.micronaut.email.mailpit.client.model.MailpitAttachment;
+import io.micronaut.email.mailpit.client.model.MailpitMessage;
+import io.micronaut.email.mailpit.client.model.MailpitMessageSummary;
 import io.micronaut.email.test.SpreadsheetUtils;
 import io.micronaut.http.MediaType;
 import io.micronaut.http.client.exceptions.HttpClientResponseException;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
+import io.micronaut.test.support.TestPropertyProvider;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -25,6 +30,7 @@ import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -45,15 +51,18 @@ import static org.junit.jupiter.api.Assertions.fail;
  *     <li>{@code RESEND_FROM} (required): sender address of a domain verified in Resend.</li>
  *     <li>{@code RESEND_TO} (optional): recipient. Defaults to the Resend test address {@code delivered@resend.dev}.</li>
  *     <li>{@code MAILPIT_URL} (optional): URL of a Mailpit instance, reachable from the internet, which receives the emails of
- *     {@code RESEND_TO}. If set, the test also verifies the email arrives at Mailpit.</li>
+ *     {@code RESEND_TO}. If set, the test also verifies the email arrives at Mailpit.
+ *     Use {@code https://user:password@mailpit.example.com} if Mailpit uses basic authentication.</li>
  * </ul>
  */
 @EnabledIfEnvironmentVariable(named = "RESEND_API_KEY", matches = ".+")
 @EnabledIfEnvironmentVariable(named = "RESEND_FROM", matches = ".+")
 @MicronautTest(startApplication = false)
-class ResendFunctionalTest {
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+class ResendFunctionalTest implements TestPropertyProvider {
     private static final String SENDER_EMAIL = System.getenv("RESEND_FROM");
     private static final String RECIPIENT_EMAIL = env("RESEND_TO", "delivered@resend.dev");
+    private static final @Nullable String MAILPIT_URL = env("MAILPIT_URL", null);
     private static final Set<String> DELIVERED_EVENTS = Set.of("delivered", "opened", "clicked");
     private static final Set<String> FAILED_EVENTS = Set.of("bounced", "complained", "failed", "canceled", "suppressed");
     private static final Duration TIMEOUT = Duration.ofMinutes(3);
@@ -74,7 +83,12 @@ class ResendFunctionalTest {
     ResendClient resendClient;
 
     @Inject
-    BeanProvider<MailpitClient> mailpitClient;
+    MailpitClient mailpitClient;
+
+    @Override
+    public Map<String, String> getProperties() {
+        return MAILPIT_URL == null ? Map.of() : Map.of("micronaut.http.services.mailpit.url", MAILPIT_URL);
+    }
 
     @Test
     void sendEmail() {
@@ -126,7 +140,7 @@ class ResendFunctionalTest {
 
         assertDelivered(response, subject);
         assertReceivedByMailpit(subject).ifPresent(message -> {
-            List<MailpitClient.MessageAttachment> attachments = message.attachments();
+            List<MailpitAttachment> attachments = message.attachments();
             assertNotNull(attachments);
             assertEquals(1, attachments.size());
             assertEquals("monthlyreports.xlsx", attachments.get(0).fileName());
@@ -152,56 +166,53 @@ class ResendFunctionalTest {
     private void assertDelivered(ResendEmailResponse response, String subject) {
         assertNotNull(response.id());
         String authorization = "Bearer " + resendConfiguration.getApiKey();
-        Optional<ResendEmail> email = eventually("Resend to deliver the email " + response.id(), () -> {
-            Optional<ResendEmail> retrieved = retrieve(authorization, response.id());
-            if (retrieved.isEmpty()) {
-                return Optional.<ResendEmail>empty();
-            }
-            String lastEvent = retrieved.get().lastEvent();
-            if (lastEvent != null && FAILED_EVENTS.contains(lastEvent)) {
-                fail("Resend did not deliver the email " + response.id() + ". Last event: " + lastEvent);
-            }
-            return lastEvent != null && DELIVERED_EVENTS.contains(lastEvent) ? retrieved : null;
-        });
-        email.ifPresent(delivered -> {
-            assertEquals(subject, delivered.subject());
-            assertEquals(List.of(RECIPIENT_EMAIL), delivered.to());
-        });
+        ResendEmail email;
+        try {
+            email = eventually("Resend to deliver the email " + response.id(), () -> deliveredEmail(authorization, response.id()));
+        } catch (RestrictedApiKeyException e) {
+            LOG.warn("Skipping the delivery check of the email {}. The API key can only send emails. Use a Resend API key with full access to check delivery. Resend error: {}",
+                response.id(), e.getMessage());
+            return;
+        }
+        assertEquals(subject, email.subject());
+        assertEquals(List.of(RECIPIENT_EMAIL), email.to());
     }
 
     /**
-     * @return The email, {@code null} if Resend does not know it yet, or empty if the API key cannot retrieve emails.
+     * @return The email once Resend delivered it, or {@code null} to keep polling.
      */
-    private @Nullable Optional<ResendEmail> retrieve(String authorization, String id) {
+    private @Nullable ResendEmail deliveredEmail(String authorization, String id) {
+        ResendEmail email;
         try {
             // The Micronaut HTTP client returns null for 404 responses. Resend responds 404 until the email is retrievable.
-            ResendEmail email = resendClient.retrieve(authorization, id);
-            return email == null ? null : Optional.of(email);
+            email = resendClient.retrieve(authorization, id);
         } catch (HttpClientResponseException e) {
             Optional<ResendError> error = e.getResponse().getBody(ResendError.class);
             if (error.map(ResendError::name).filter(RESTRICTED_API_KEY::equals).isPresent()) {
-                LOG.warn("Skipping the delivery check of the email {}. The API key can only send emails. Use a Resend API key with full access to check delivery. Resend error: {}",
-                    id, error.get().message());
-                return Optional.empty();
+                throw new RestrictedApiKeyException(error.get().message());
             }
             return fail("Cannot retrieve the email " + id + " to check delivery. HTTP status: " + e.getStatus().getCode()
                 + ", Resend error: " + error.map(ResendError::toString).orElse(e.getMessage()), e);
         }
+        String lastEvent = email == null ? null : email.lastEvent();
+        if (lastEvent != null && FAILED_EVENTS.contains(lastEvent)) {
+            fail("Resend did not deliver the email " + id + ". Last event: " + lastEvent);
+        }
+        return lastEvent != null && DELIVERED_EVENTS.contains(lastEvent) ? email : null;
     }
 
-    private Optional<MailpitClient.Message> assertReceivedByMailpit(String subject) {
-        if (!mailpitClient.isPresent()) {
+    private Optional<MailpitMessage> assertReceivedByMailpit(String subject) {
+        if (MAILPIT_URL == null) {
             return Optional.empty();
         }
-        MailpitClient mailpit = mailpitClient.get();
         String query = "subject:\"" + subject + "\"";
-        MailpitClient.MessageSummary summary = eventually("Mailpit to receive the email " + subject, () -> {
-            List<MailpitClient.MessageSummary> messages = mailpit.search(query).messages();
+        MailpitMessageSummary summary = eventually("Mailpit to receive the email " + subject, () -> {
+            List<MailpitMessageSummary> messages = mailpitClient.search(query, null, null, null).messages();
             return messages == null || messages.isEmpty() ? null : messages.get(0);
         });
-        MailpitClient.Message message = mailpit.message(summary.id());
+        MailpitMessage message = mailpitClient.getMessage(summary.id());
         assertEquals(subject, message.subject());
-        mailpit.delete(query);
+        mailpitClient.deleteSearch(query, null);
         return Optional.of(message);
     }
 
@@ -226,8 +237,14 @@ class ResendFunctionalTest {
         return "[Resend] " + name + " " + UUID.randomUUID();
     }
 
-    private static String env(String name, String defaultValue) {
+    private static @Nullable String env(String name, @Nullable String defaultValue) {
         String value = System.getenv(name);
         return value == null || value.isBlank() ? defaultValue : value;
+    }
+
+    private static final class RestrictedApiKeyException extends RuntimeException {
+        RestrictedApiKeyException(@Nullable String message) {
+            super(message, null, false, false);
+        }
     }
 }
