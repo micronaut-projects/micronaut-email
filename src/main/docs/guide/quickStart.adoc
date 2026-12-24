@@ -3,3 +3,6 @@ First, you need to <<integrations, install the dependency and add configuration>
 Then, you can send an email by injecting a bean of type api:io.micronaut.email.EmailSender[].
 
 snippet::io.micronaut.email.docs.WelcomeService[]
+
+[.lang-typescript]
+NOTE: `send` blocks until the email provider answers. Call it where a thread may block, for example from a controller method annotated with `@ExecuteOn(TaskExecutors.BLOCKING)`, and not on an event loop. Or inject api:io.micronaut.email.AsyncEmailSender[], which does not block, if the provider supports it.
