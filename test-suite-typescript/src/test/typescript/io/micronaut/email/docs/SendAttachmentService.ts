@@ -26,12 +26,12 @@ export class SendAttachmentService {
 
 function excel(): bytes {
     const workbook = new XSSFWorkbook();
-    workbook.createSheet("Reports");
-    const output = new ByteArrayOutputStream();
     try {
+        workbook.createSheet("Reports");
+        const output = new ByteArrayOutputStream();
         workbook.write(output);
+        return output.toByteArray();
     } finally {
-        output.close();
+        workbook.close();
     }
-    return output.toByteArray();
 }
