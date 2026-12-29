@@ -8,7 +8,7 @@ managed-jakarta-mail = "2.1.5"
 managed-eclipse-angus = "2.0.5"
 managed-mailjet = "6.2.0"
 managed-mailtrap = "1.12.1"
-poi-ooxml = "5.5.1"
+poi-ooxml = "6.0.1"
 
 # Constraints on transitive dependencies with vulnerabilities
 httpclient5 = "5.7"
