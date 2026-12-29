@@ -3,12 +3,14 @@ plugins {
     id "io.micronaut.build.internal.module"
 }
 
+def catalog = extensions.getByType(VersionCatalogsExtension).named("libs")
+
 dependencies {
     constraints {
-        implementation("com.fasterxml.jackson.core:jackson-core:2.23.0") {
+        implementation(catalog.findLibrary("jackson-core").get()) {
             because("Older versions have security vulnerabilities")
         }
-        implementation("com.fasterxml.jackson.core:jackson-databind:2.23.0") {
+        implementation(catalog.findLibrary("jackson-databind").get()) {
             because("Older versions have security vulnerabilities")
         }
     }
