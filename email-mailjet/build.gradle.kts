@@ -11,7 +11,7 @@ dependencies {
     testImplementation(mnSerde.micronaut.serde.jackson)
 
     constraints {
-        runtimeOnly("org.json:json:20260719") {
+        runtimeOnly("org.json:json:20261213") {
             because("Older versions have security vulnerabilities (GHSA-ghc9-756g-vrcv)")
         }
         runtimeOnly("com.google.code.gson:gson:2.15.0"){
