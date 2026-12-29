@@ -8,3 +8,6 @@ snippet::io.micronaut.email.docs.mailpit.OrderServiceTest[]
 ****
 Micronaut Test calls `TestPropertyProvider` before the application context (and with it the GraalPy runtime) exists, so the Python test selects a `mailpit` environment and a small Java `@ContextConfigurer` class implementing `ApplicationContextConfigurer` supplies the SMTP host/port and the Mailpit HTTP client URL of the Testcontainers container for that environment.
 ****
+
+[.lang-typescript]
+NOTE: Micronaut Test calls `TestPropertyProvider` before the event loops that run TypeScript exist, so the TypeScript test selects a `mailpit` environment, and a small Java `@ContextConfigurer` class that implements `ApplicationContextConfigurer` supplies the SMTP host and port and the URL of the Mailpit HTTP client for that environment. The test is annotated with `@ExecuteOn`, because it sends the email and calls the HTTP client with methods that block.
