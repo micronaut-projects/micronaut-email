@@ -13,7 +13,7 @@ poi-ooxml = "5.5.1"
 # Constraints on transitive dependencies with vulnerabilities
 httpclient5 = "5.7"
 jackson = "2.23.1"
-tika = "3.4.0"
+tika = "4.3.0"
 
 micronaut-aws = "5.1.2"
 micronaut-reactor = "4.3.0"
